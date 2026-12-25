@@ -126,9 +126,9 @@ const i18n = {
         ref: "Archive Reference: U.S. Patent No. 413,353 (Granted October 22, 1889)",
         simTitle: "U.S. Patent 413,353 – AC to DC Rectification (Magnetic Saturation)",
         paramLabel: "DC Pre-Magnetization (Bias)",
-        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Output Current</span><span><i class="dot" style="background:var(--mag)"></i>Saturated Core</span>`,
-        theory: `<strong>Method of Obtaining Direct from Alternating Currents (Fig. 2):</strong> AC splits into two branches with iron-core coils pre-magnetized by DC. Positive half-waves saturate Core A (low reactance, passes current) while opposing Core B (blocks current). At 0% bias, symmetric impedance passes attenuated AC.<br><strong>Task:</strong> Lower DC Bias to 0% and save the PNG graph.`,
-        canvas: { coreA: "Core A (+DC Bias)", coreB: "Core B (−DC Bias)" },
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Output Current</span><span><i class="dot" style="background:var(--mag)"></i>DC Magnetizing Field / Saturation</span>`,
+        theory: `<strong>Method of Obtaining Direct from Alternating Currents (Fig. 2):</strong> A central DC magnetizing circuit pre-saturates both iron cores in opposite directions. Positive half-waves saturate Core A (low reactance, passes current) while opposing Core B (blocks current). At 0% bias, symmetric impedance passes attenuated AC.<br><strong>Task:</strong> Lower DC Bias to 0% and save the PNG graph.`,
+        canvas: { coreA: "Core A (+DC Bias)", coreB: "Core B (−DC Bias)", dcMag: "DC Magnetizer" },
         scope: { l1: "--- Input AC", l2: "— Output Current" }
       },
       '413353_rot': {
@@ -196,9 +196,9 @@ const i18n = {
         ref: "Archivní citace: U.S. Patent č. 413,353 (udělen 22. října 1889)",
         simTitle: "U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)",
         paramLabel: "DC Předmagnetování (Bias)",
-        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Výstupní proud</span><span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`,
-        theory: `<strong>Způsob získávání stejnosměrného proudu ze střídavého (Fig. 2):</strong> Střídavý proud se dělí do dvou větví s jádry předmagnetovanými DC proudem. Kladná půlvlna přesytí jádro A (projde), zatímco v jádře B působí proti DC poli (zablokuje). Při 0 % Bias prochází symetrický utlumený AC.<br><strong>Úkol:</strong> Sniž DC Bias na 0 % a ulož PNG graf.`,
-        canvas: { coreA: "Jádro A (+DC Bias)", coreB: "Jádro B (−DC Bias)" },
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Výstupní proud</span><span><i class="dot" style="background:var(--mag)"></i>DC budicí magnet / Saturace</span>`,
+        theory: `<strong>Způsob získávání stejnosměrného proudu ze střídavého (Fig. 2):</strong> Středový DC magnetizační obvod trvale předmagnetuje obě železná jádra opačným směrem. Kladná půlvlna přesytí jádro A (projde), zatímco v jádře B působí proti DC poli (zablokuje). Při 0 % Bias prochází symetrický utlumený AC.<br><strong>Úkol:</strong> Sniž DC Bias na 0 % a ulož PNG graf.`,
+        canvas: { coreA: "Jádro A (+DC Bias)", coreB: "Jádro B (−DC Bias)", dcMag: "DC Budicí magnet" },
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní proud" }
       },
       '413353_rot': {
@@ -389,7 +389,36 @@ function drawRectifierSim(p2) {
   mCtx.fillStyle = '#cbd5e1'; mCtx.font = '12px sans-serif';
   mCtx.fillText(cTxt.coreA, 320, 50); mCtx.fillText(cTxt.coreB, 320, 308);
 
-  if (currentMode === '413353_rot') {
+  if (currentMode === '413353_sat') {
+    // Central DC Magnetizing Circuit (Fig. 2 Bias Magnet)
+    const magAlpha = 0.2 + bias * 0.8;
+    mCtx.strokeStyle = `rgba(168, 85, 247, ${magAlpha})`;
+    mCtx.lineWidth = 2.5;
+    mCtx.setLineDash([4, 4]);
+    // Magnetic flux loop linking Core A and Core B
+    mCtx.strokeRect(295, 106, 50, 138);
+    mCtx.setLineDash([]);
+
+    // DC Magnetizer Box in the center
+    mCtx.fillStyle = bias > 0.05 ? '#3b0764' : '#1e293b';
+    mCtx.strokeStyle = bias > 0.05 ? '#c084fc' : '#64748b';
+    mCtx.lineWidth = 2;
+    mCtx.fillRect(265, 152, 110, 46);
+    mCtx.strokeRect(265, 152, 110, 46);
+
+    // N / S Magnet Poles indicators toward cores
+    if (bias > 0.05) {
+      mCtx.fillStyle = '#ef4444'; mCtx.fillRect(306, 138, 28, 14);
+      mCtx.fillStyle = '#3b82f6'; mCtx.fillRect(306, 198, 28, 14);
+      mCtx.fillStyle = '#fff'; mCtx.font = 'bold 10px sans-serif';
+      mCtx.fillText('N', 320, 149); mCtx.fillText('S', 320, 209);
+    }
+    mCtx.fillStyle = '#f3e8ff'; mCtx.font = 'bold 11px sans-serif';
+    mCtx.fillText(cTxt.dcMag, 320, 172);
+    mCtx.fillStyle = '#d8b4fe'; mCtx.font = '10px sans-serif';
+    mCtx.fillText(`DC Bias: ${Math.round(bias * 100)}%`, 320, 188);
+  } else {
+    // Fig. 4 Synchronous Rotating Armature
     mCtx.save(); mCtx.translate(320, 175); mCtx.rotate(time + phaseOffset);
     mCtx.fillStyle = '#94a3b8'; mCtx.strokeStyle = '#f8fafc';
     mCtx.fillRect(-12, -74, 24, 148); mCtx.strokeRect(-12, -74, 24, 148);
@@ -528,7 +557,6 @@ function drawOscilloscope(p2) {
   const sTxt = i18n[lang].modes[currentMode].scope, w = scopeCanvas.width, h = scopeCanvas.height;
   sCtx.fillStyle = '#060a14'; sCtx.fillRect(0, 0, w, h);
 
-  // 90-degree phase grid lines
   sCtx.strokeStyle = '#1e293b'; sCtx.lineWidth = 1;
   sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2);
   const step90 = (Math.PI / 2) / 0.03;
