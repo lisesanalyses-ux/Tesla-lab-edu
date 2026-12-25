@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Nikola Tesla – Kompletní Edukační Laboratoř Patentů</title>
+<title>Nikola Tesla – Interactive Patent Lab</title>
 <style>
   :root {
     --bg: #0b1120; --panel: #162032; --border: #2a3a54;
@@ -22,7 +22,17 @@
   header h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
   header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
 
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .lang-switch {
+    display: flex; background: #0b1120; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  }
+  .lang-btn {
+    background: transparent; color: var(--muted); border: none; padding: 6px 10px;
+    font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--dc-out); color: #022c22; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
   .tab-btn {
     background: #0b1120; color: var(--text); border: 1px solid var(--border);
     padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
@@ -71,7 +81,6 @@
   }
   .theory-box strong { color: var(--accent); }
 
-  /* Quiz styles */
   .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
   .q-card {
     background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
@@ -92,23 +101,23 @@
 
 <header>
   <div>
-    <h1>Nikola Tesla – Kompletní Edukační Laboratoř</h1>
-    <p>Interaktivní fyzikální simulace patentů z let 1888–1896, export grafů a ověření znalostí</p>
+    <h1 id="uiTitle">Nikola Tesla – Interactive Patent Lab</h1>
+    <p id="uiSubtitle">Interactive physics simulations of Tesla's 1888–1896 patents, waveform export & quiz</p>
   </div>
-  <div class="tabs">
-    <button class="tab-btn active" onclick="selectPatent('413353_sat', this)">1. Saturace AC→DC (413,353)</button>
-    <button class="tab-btn" onclick="selectPatent('413353_rot', this)">2. Magnetický ventil (413,353)</button>
-    <button class="tab-btn" onclick="selectPatent('381968_rmf', this)">3. Točivé pole (381,968)</button>
-    <button class="tab-btn" onclick="selectPatent('568176_res', this)">4. Rezonanční transformátor (568,176)</button>
+  <div class="header-right">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="langEN" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="langCZ" onclick="setLang('cz')">CZ</button>
+    </div>
   </div>
+  <div class="tabs" id="patentTabs"></div>
 </header>
 
 <div class="workspace">
-  <!-- Left: Main Interactive 2D Simulation -->
   <div class="card">
     <h2>
-      <span id="simTitle">U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)</span>
-      <button class="tab-btn" id="pauseBtn" onclick="togglePause()">⏸ Pauza</button>
+      <span id="simTitle"></span>
+      <button class="tab-btn" id="pauseBtn" onclick="togglePause()"></button>
     </h2>
 
     <canvas id="mainCanvas" width="640" height="350"></canvas>
@@ -117,115 +126,336 @@
 
     <div class="controls">
       <div class="ctrl-box">
-        <label>Rychlost simulace (Slow-Mo): <span id="speedVal">1.0×</span></label>
+        <label><span id="speedLabel">Simulation Speed (Slow-Mo)</span>: <span id="speedVal">1.0×</span></label>
         <input type="range" id="speedRange" min="0.1" max="2.5" step="0.1" value="1.0" oninput="updateLabels()">
       </div>
       <div class="ctrl-box">
-        <label id="param2Label">DC Předmagnetování (Bias): <span id="param2Val">80%</span></label>
+        <label><span id="param2Text"></span>: <span id="param2Val"></span></label>
         <input type="range" id="param2Range" min="0" max="100" step="5" value="80" oninput="updateLabels()">
       </div>
     </div>
   </div>
 
-  <!-- Right: Oscilloscope with PNG Export & Educational Explanation -->
   <div style="display:flex; flex-direction:column; gap:12px;">
     <div class="card">
       <h2>
-        <span>Živý osciloskop průběhů</span>
-        <button class="tab-btn btn-success" onclick="exportScopePNG()">📷 Uložit graf (PNG)</button>
+        <span id="scopeTitle">Live Waveform Oscilloscope</span>
+        <button class="tab-btn btn-success" id="exportBtn" onclick="exportScopePNG()">📷 Save PNG</button>
       </h2>
       <canvas id="scopeCanvas" width="460" height="195"></canvas>
     </div>
 
     <div class="card">
-      <h2><span>Fyzikální princip & Laboratorní úkol</span></h2>
+      <h2><span id="theoryHeader">Physical Principle & Lab Task</span></h2>
       <div class="theory-box" id="theoryText"></div>
     </div>
   </div>
 </div>
 
-<!-- Bottom: Interactive Student Quiz -->
 <div class="card">
   <h2>
-    <span>Ověření znalostí (Interaktivní studentský kvíz)</span>
-    <span id="quizScore" style="font-size:0.82rem; color:var(--dc-out);">Skóre: 0 / 4</span>
+    <span id="quizHeader">Knowledge Check (Interactive Student Quiz)</span>
+    <span id="quizScore" style="font-size:0.82rem; color:var(--dc-out);"></span>
   </h2>
   <div class="quiz-grid" id="quizContainer"></div>
 </div>
 
 <script>
+let lang = 'en';
 let currentMode = '413353_sat';
 let paused = false;
 let time = 0;
+let score = 0;
+const answeredSet = new Set();
 
-const theoryData = {
-  '413353_sat': `
-    <strong>U.S. Patent 413,353 (1889) – Fig. 2: Magnetická saturace</strong><br>
-    Střídavý proud (AC) se dělí do dvou větví s cívkami předmagnetovanými stejnosměrným proudem (DC). Kladná půlvlna přesytí horní jádro (klesne indukční odpor a proud projde), zatímco ve spodním jádře působí proti DC poli a je zablokována.<br>
-    <strong>Úkol:</strong> Sniž <em>DC Předmagnetování</em> na 0 % a ulož si snímek osciloskopu jako důkaz ztráty usměrnění.
-  `,
-  '413353_rot': `
-    <strong>U.S. Patent 413,353 (1889) – Fig. 4: Synchronní magnetický ventil</strong><br>
-    Rotující železná kotva střídavě uzavírá magnetický obvod horní a dolní cívky synchronně se sítí. Uzavřený magnetický obvod má obrovskou indukčnost a proud nepropustí, zatímco otevřený obvod se vzduchovou mezerou proud propustí.<br>
-    <strong>Úkol:</strong> Změň <em>Fázový úhel rotoru</em> na 90° a pozoruj, jak se změní tvar výstupního napětí.
-  `,
-  '381968_rmf': `
-    <strong>U.S. Patent 381,968 (1888) – Točivé magnetické pole</strong><br>
-    Dva kolmé páry cívek napájené střídavými proudy s fázovým posunem <strong>90°</strong> vytvářejí výsledné magnetické pole konstantní velikosti, které se plynule otáčí a roztáčí rotor bez kartáčů.<br>
-    <strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí a rotor začne jen kmitat.
-  `,
-  '568176_res': `
-    <strong>U.S. Patent 568,176 (1896) – Rezonanční transformátor (Tesla Coil)</strong><br>
-    Na rozdíl od běžného transformátoru s železným jádrem zde Tesla využívá dva volně vázané vzduchové LC obvody naladěné na <strong>shodnou rezonanční frekvenci (100 %)</strong>. Energie se postupně přelévá z primární cívky do sekundární a vytváří obrovské vysokofrekvenční napětí.<br>
-    <strong>Úkol:</strong> Rozlaď <em>Naladění sekundáru</em> z 100 % na 75 % a sleduj na osciloskopu prudký pokles výstupního napětí!
-  `
+const i18n = {
+  en: {
+    title: "Nikola Tesla – Interactive Patent Lab",
+    subtitle: "Interactive physics simulations of Tesla's 1888–1896 patents, waveform export & quiz",
+    pause: "⏸ Pause",
+    resume: "▶ Resume",
+    speed: "Simulation Speed (Slow-Mo)",
+    scopeTitle: "Live Waveform Oscilloscope",
+    exportBtn: "📷 Save PNG",
+    theoryHeader: "Physical Principle & Lab Task",
+    quizHeader: "Knowledge Check (Interactive Student Quiz)",
+    scorePrefix: "Score",
+    tabs: [
+      { id: '413353_sat', label: "1. Magnetic Saturation AC→DC (413,353)" },
+      { id: '413353_rot', label: "2. Synchronous Valve (413,353)" },
+      { id: '381968_rmf', label: "3. Rotating Magnetic Field (381,968)" },
+      { id: '568176_res', label: "4. Resonant Transformer (568,176)" }
+    ],
+    modes: {
+      '413353_sat': {
+        simTitle: "U.S. Patent 413,353 – AC to DC Rectification (Magnetic Saturation)",
+        paramLabel: "DC Pre-Magnetization (Bias)",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Positive Half-Wave (+AC)</span>
+          <span><i class="dot" style="background:var(--ac-neg)"></i>Negative Half-Wave (−AC)</span>
+          <span><i class="dot" style="background:var(--dc-out)"></i>Output DC Current</span>
+          <span><i class="dot" style="background:var(--mag)"></i>Saturated Core (Low Reactance)</span>`,
+        theory: `
+          <strong>U.S. Patent 413,353 (Oct 22, 1889) – Fig. 2: Magnetic Saturation</strong><br>
+          Alternating current splits into two parallel branches with iron-core coils pre-magnetized by a DC source. The positive half-wave drives Core A into magnetic saturation (lowering its inductive reactance so current passes), while opposing the DC field in Core B (creating high reactance that blocks it).<br>
+          <strong>Lab Task:</strong> Lower <em>DC Pre-Magnetization</em> to 0% and save the oscilloscope PNG to document the loss of rectification.`,
+        canvas: { coreA: "Core A (+DC Bias)", coreB: "Core B (−DC Bias)" },
+        scope: { l1: "--- Input AC", l2: "— Output DC" }
+      },
+      '413353_rot': {
+        simTitle: "U.S. Patent 413,353 – Synchronous Magnetic Valve (Fig. 4)",
+        paramLabel: "Rotor Phase Angle",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Upper Branch (+DC)</span>
+          <span><i class="dot" style="background:var(--ac-neg)"></i>Lower Branch (−DC)</span>
+          <span><i class="dot" style="background:var(--mag)"></i>Closed Magnetic Circuit (Blocked)</span>`,
+        theory: `
+          <strong>U.S. Patent 413,353 (Oct 22, 1889) – Fig. 4: Synchronous Magnetic Valve</strong><br>
+          Instead of sparking mechanical commutators, a rotating iron armature synchronously opens and closes the magnetic reluctance of two coils. When closed, high inductance blocks the AC half-wave; when open, low inductance lets it pass.<br>
+          <strong>Lab Task:</strong> Shift the <em>Rotor Phase Angle</em> to 90° and observe the waveform distortion.`,
+        canvas: { coreA: "Coil A (Valve)", coreB: "Coil B (Valve)" },
+        scope: { l1: "--- Input AC", l2: "— Output DC" }
+      },
+      '381968_rmf': {
+        simTitle: "U.S. Patent 381,968 – Rotating Magnetic Field (2-Phase)",
+        paramLabel: "Phase B Shift Angle",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Phase A (Horizontal Coils)</span>
+          <span><i class="dot" style="background:var(--accent)"></i>Phase B (Vertical Coils)</span>
+          <span><i class="dot" style="background:var(--dc-out)"></i>Resultant Magnetic Field Vector</span>`,
+        theory: `
+          <strong>U.S. Patent 381,968 (May 1, 1888) – Electro-Magnetic Motor</strong><br>
+          Feeding two perpendicular pairs of stator coils with alternating currents shifted by <strong>90°</strong> creates a smooth, rotating magnetic field of constant magnitude that induces currents in the rotor without brushes.<br>
+          <strong>Lab Task:</strong> Set the phase shift to 0°—the rotating field collapses into a pulsating oscillation.`,
+        canvas: { phA: "Phase A", phB: "Phase B" },
+        scope: { l1: "— Phase A", l2: "— Phase B" }
+      },
+      '568176_res': {
+        simTitle: "U.S. Patent 568,176 – Resonant Transformer (Tesla Coil)",
+        paramLabel: "LC Resonance Tuning",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Primary LC Circuit (Low V, High I)</span>
+          <span><i class="dot" style="background:var(--accent)"></i>Secondary Resonant Coil (High V)</span>
+          <span><i class="dot" style="background:var(--mag)"></i>High-Voltage Discharge</span>`,
+        theory: `
+          <strong>U.S. Patent 568,176 (Sep 22, 1896) – Apparatus for Producing Electric Currents of High Frequency</strong><br>
+          Using loosely coupled air-core LC circuits tuned to the <strong>exact same resonant frequency (100%)</strong>, energy transfers back and forth in beats from the primary capacitor/coil into the secondary coil, stepping up voltage dramatically.<br>
+          <strong>Lab Task:</strong> Detune <em>LC Resonance Tuning</em> from 100% down to 76% and watch the output voltage collapse.`,
+        canvas: { c1: "Primary C₁", gap: "Spark Gap", l1: "Primary L₁ (5 turns)", l2: "Secondary L₂ (1000 turns)", out: "Output" },
+        scope: { l1: "— Primary L₁", l2: "— Secondary L₂" }
+      }
+    },
+    quiz: [
+      {
+        q: "1. How did Tesla separate positive and negative AC half-waves without diodes in Patent 413,353 (Fig. 2)?",
+        opts: [
+          "By DC pre-magnetization of iron cores, creating asymmetric inductive reactance",
+          "By using a sliding mechanical friction commutator",
+          "By connecting a chemical battery in series with the load"
+        ],
+        ans: 0,
+        exp: "Correct! Pre-magnetizing the core saturates it during one half-wave (allowing current through) while opposing the field during the opposite half-wave."
+      },
+      {
+        q: "2. What phase angle between two AC currents produces a uniform rotating magnetic field (Patent 381,968)?",
+        opts: ["0° (in phase)", "90° (quarter cycle)", "180° (anti-phase)"],
+        ans: 1,
+        exp: "Correct! Perpendicular coils driven 90° out of phase generate a constant-magnitude rotating magnetic vector."
+      },
+      {
+        q: "3. What happens in a Tesla Resonant Transformer (Patent 568,176) when the secondary LC circuit is detuned?",
+        opts: [
+          "Output voltage increases even further",
+          "Resonant energy transfer stops and high-voltage output drops sharply",
+          "Alternating current turns into direct current"
+        ],
+        ans: 1,
+        exp: "Correct! Air-core resonant transformers rely on matched LC frequencies; detuning breaks the resonant energy buildup."
+      },
+      {
+        q: "4. What is the main advantage of the synchronous magnetic valve (Patent 413,353 – Fig. 4)?",
+        opts: [
+          "It steps frequency up to 1 MHz",
+          "It rectifies high currents without brush arcing by varying magnetic reluctance",
+          "It transmits audio wirelessly"
+        ],
+        ans: 1,
+        exp: "Correct! The rotating armature varies the magnetic air gap without ever breaking a physical electrical contact."
+      }
+    ]
+  },
+  cz: {
+    title: "Nikola Tesla – Kompletní Edukační Laboratoř",
+    subtitle: "Interaktivní fyzikální simulace patentů z let 1888–1896, export grafů a ověření znalostí",
+    pause: "⏸ Pauza",
+    resume: "▶ Pokračovat",
+    speed: "Rychlost simulace (Slow-Mo)",
+    scopeTitle: "Živý osciloskop průběhů",
+    exportBtn: "📷 Uložit graf (PNG)",
+    theoryHeader: "Fyzikální princip & Laboratorní úkol",
+    quizHeader: "Ověření znalostí (Interaktivní studentský kvíz)",
+    scorePrefix: "Skóre",
+    tabs: [
+      { id: '413353_sat', label: "1. Saturace AC→DC (413,353)" },
+      { id: '413353_rot', label: "2. Magnetický ventil (413,353)" },
+      { id: '381968_rmf', label: "3. Točivé pole (381,968)" },
+      { id: '568176_res', label: "4. Rezonanční transformátor (568,176)" }
+    ],
+    modes: {
+      '413353_sat': {
+        simTitle: "U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)",
+        paramLabel: "DC Předmagnetování (Bias)",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Kladná půlvlna (+AC)</span>
+          <span><i class="dot" style="background:var(--ac-neg)"></i>Záporná půlvlna (−AC)</span>
+          <span><i class="dot" style="background:var(--dc-out)"></i>Výstupní DC proud</span>
+          <span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`,
+        theory: `
+          <strong>U.S. Patent 413,353 (1889) – Fig. 2: Magnetická saturace</strong><br>
+          Střídavý proud (AC) se dělí do dvou větví s cívkami předmagnetovanými stejnosměrným proudem (DC). Kladná půlvlna přesytí horní jádro (klesne indukční odpor a proud projde), zatímco ve spodním jádře působí proti DC poli a je zablokována.<br>
+          <strong>Úkol:</strong> Sniž <em>DC Předmagnetování</em> na 0 % a ulož si snímek osciloskopu jako důkaz ztráty usměrnění.`,
+        canvas: { coreA: "Jádro A (+DC Bias)", coreB: "Jádro B (−DC Bias)" },
+        scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
+      },
+      '413353_rot': {
+        simTitle: "U.S. Patent 413,353 – Synchronní magnetický ventil (Fig. 4)",
+        paramLabel: "Fázový úhel rotoru",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Horní větev (+DC)</span>
+          <span><i class="dot" style="background:var(--ac-neg)"></i>Dolní větev (−DC)</span>
+          <span><i class="dot" style="background:var(--mag)"></i>Uzavřený magnetický obvod</span>`,
+        theory: `
+          <strong>U.S. Patent 413,353 (1889) – Fig. 4: Synchronní magnetický ventil</strong><br>
+          Rotující železná kotva střídavě uzavírá magnetický obvod horní a dolní cívky synchronně se sítí. Uzavřený magnetický obvod má obrovskou indukčnost a proud nepropustí, zatímco otevřený obvod se vzduchovou mezerou proud propustí.<br>
+          <strong>Úkol:</strong> Změň <em>Fázový úhel rotoru</em> na 90° a pozoruj, jak se změní tvar výstupního napětí.`,
+        canvas: { coreA: "Cívka A (Ventil)", coreB: "Cívka B (Ventil)" },
+        scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
+      },
+      '381968_rmf': {
+        simTitle: "U.S. Patent 381,968 – Princip točivého magnetického pole",
+        paramLabel: "Fázový posun Fáze B",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Fáze A</span>
+          <span><i class="dot" style="background:var(--accent)"></i>Fáze B</span>
+          <span><i class="dot" style="background:var(--dc-out)"></i>Vektor výsledného pole</span>`,
+        theory: `
+          <strong>U.S. Patent 381,968 (1888) – Točivé magnetické pole</strong><br>
+          Dva kolmé páry cívek napájené střídavými proudy s fázovým posunem <strong>90°</strong> vytvářejí výsledné magnetické pole konstantní velikosti, které se plynule otáčí a roztáčí rotor bez kartáčů.<br>
+          <strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí a rotor začne jen kmitat.`,
+        canvas: { phA: "Fáze A", phB: "Fáze B" },
+        scope: { l1: "— Fáze A", l2: "— Fáze B" }
+      },
+      '568176_res': {
+        simTitle: "U.S. Patent 568,176 – Rezonanční transformátor (Tesla Coil)",
+        paramLabel: "Naladění LC rezonance",
+        legend: `
+          <span><i class="dot" style="background:var(--ac-pos)"></i>Primární LC obvod (nízké U, velký I)</span>
+          <span><i class="dot" style="background:var(--accent)"></i>Sekundární rezonanční cívka (vysoké U)</span>
+          <span><i class="dot" style="background:var(--mag)"></i>Vysokonapěťový výboj</span>`,
+        theory: `
+          <strong>U.S. Patent 568,176 (1896) – Rezonanční transformátor (Tesla Coil)</strong><br>
+          Na rozdíl od běžného transformátoru s železným jádrem zde Tesla využívá dva volně vázané vzduchové LC obvody naladěné na <strong>shodnou rezonanční frekvenci (100 %)</strong>. Energie se postupně přelévá z primární cívky do sekundární.<br>
+          <strong>Úkol:</strong> Rozlaď <em>Naladění LC rezonance</em> z 100 % na 76 % a sleduj na osciloskopu prudký pokles napětí!`,
+        canvas: { c1: "Primární C₁", gap: "Jiskřiště", l1: "Primár L₁ (5 závitů)", l2: "Sekundár L₂ (1000 závitů)", out: "Výstup" },
+        scope: { l1: "— Primár L₁", l2: "— Sekundár L₂" }
+      }
+    },
+    quiz: [
+      {
+        q: "1. Jak Tesla v patentu 413,353 (Fig. 2) oddělil kladnou a zápornou půlvlnu AC bez diod?",
+        opts: [
+          "Pomocí stejnosměrného předmagnetování jader, které mění indukční odpor cívek",
+          "Pomocí mechanického třecího komutátoru",
+          "Pomocí chemické baterie zapojené v sérii"
+        ],
+        ans: 0,
+        exp: "Správně! Předmagnetované jádro se v jedné půlvlně přesytí (proud projde) a v opačné půlvlně klade vysoký indukční odpor."
+      },
+      {
+        q: "2. Jaký fázový posun mezi dvěma střídavými proudy je nutný pro vznik rovnoměrného točivého pole (Patent 381,968)?",
+        opts: ["0° (ve fázi)", "90° (čtvrtina periody)", "180° (protifáze)"],
+        ans: 1,
+        exp: "Správně! Dva kolmé páry cívek s fázovým posunem 90° skládají vektor pole o konstantní velikosti, který se plynule otáčí."
+      },
+      {
+        q: "3. Co se stane v Teslově rezonančním transformátoru (Patent 568,176), když rozladíme sekundární LC obvod?",
+        opts: [
+          "Výstupní napětí se ještě zvýší",
+          "Přenos energie se přeruší a výstupní vysoké napětí prudce klesne",
+          "Střídavý proud se změní na stejnosměrný"
+        ],
+        ans: 1,
+        exp: "Správně! Vzduchový transformátor bez železného jádra spoléhá na rezonanční vazbu – při rozladění se energie mezi obvody nepřenáší."
+      },
+      {
+        q: "4. Jaký je hlavní přínos synchronního magnetického ventilu (Patent 413,353 – Fig. 4)?",
+        opts: [
+          "Zvyšuje frekvenci sítě na 1 MHz",
+          "Usměrňuje vysoké proudy bez jiskření na kartáčích změnou vzduchové mezery v magnetickém obvodu",
+          "Slouží k bezdrátovému přenosu zvuku"
+        ],
+        ans: 1,
+        exp: "Správně! Kotva pouze mění reluktanci (magnetický odpor) obvodu bez přerušování elektrického kontaktu."
+      }
+    ]
+  }
 };
 
-function selectPatent(mode, btn) {
+function setLang(newLang) {
+  lang = newLang;
+  document.documentElement.lang = lang;
+  document.getElementById('langEN').className = lang === 'en' ? 'lang-btn active' : 'lang-btn';
+  document.getElementById('langCZ').className = lang === 'cz' ? 'lang-btn active' : 'lang-btn';
+
+  const t = i18n[lang];
+  document.getElementById('uiTitle').textContent = t.title;
+  document.getElementById('uiSubtitle').textContent = t.subtitle;
+  document.getElementById('speedLabel').textContent = t.speed;
+  document.getElementById('scopeTitle').textContent = t.scopeTitle;
+  document.getElementById('exportBtn').textContent = t.exportBtn;
+  document.getElementById('theoryHeader').textContent = t.theoryHeader;
+  document.getElementById('quizHeader').textContent = t.quizHeader;
+  document.getElementById('pauseBtn').textContent = paused ? t.resume : t.pause;
+
+  renderTabs();
+  applyModeTexts();
+  renderQuiz();
+}
+
+function renderTabs() {
+  const container = document.getElementById('patentTabs');
+  container.innerHTML = '';
+  i18n[lang].tabs.forEach(tab => {
+    const btn = document.createElement('button');
+    btn.className = `tab-btn ${currentMode === tab.id ? 'active' : ''}`;
+    btn.textContent = tab.label;
+    btn.onclick = () => selectPatent(tab.id);
+    container.appendChild(btn);
+  });
+}
+
+function selectPatent(mode) {
   currentMode = mode;
-  document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-
-  const titleEl = document.getElementById('simTitle');
-  const p2Label = document.getElementById('param2Label');
   const p2Range = document.getElementById('param2Range');
-  const legendBox = document.getElementById('legendBox');
-
   if (mode === '413353_sat') {
-    titleEl.textContent = 'U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)';
-    p2Label.innerHTML = 'DC Předmagnetování (Bias): <span id="param2Val">80%</span>';
     p2Range.min = 0; p2Range.max = 100; p2Range.step = 5; p2Range.value = 80;
-    legendBox.innerHTML = `
-      <span><i class="dot" style="background:var(--ac-pos)"></i>Kladná půlvlna (+AC)</span>
-      <span><i class="dot" style="background:var(--ac-neg)"></i>Záporná půlvlna (−AC)</span>
-      <span><i class="dot" style="background:var(--dc-out)"></i>Výstupní DC proud</span>
-      <span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`;
   } else if (mode === '413353_rot') {
-    titleEl.textContent = 'U.S. Patent 413,353 – Synchronní magnetický ventil (Fig. 4)';
-    p2Label.innerHTML = 'Fázový úhel rotoru: <span id="param2Val">0°</span>';
     p2Range.min = -90; p2Range.max = 90; p2Range.step = 5; p2Range.value = 0;
-    legendBox.innerHTML = `
-      <span><i class="dot" style="background:var(--ac-pos)"></i>Horní větev (+DC)</span>
-      <span><i class="dot" style="background:var(--ac-neg)"></i>Dolní větev (−DC)</span>
-      <span><i class="dot" style="background:var(--mag)"></i>Uzavřený magnetický obvod</span>`;
   } else if (mode === '381968_rmf') {
-    titleEl.textContent = 'U.S. Patent 381,968 – Princip točivého magnetického pole';
-    p2Label.innerHTML = 'Fázový posun Fáze B: <span id="param2Val">90°</span>';
     p2Range.min = 0; p2Range.max = 180; p2Range.step = 5; p2Range.value = 90;
-    legendBox.innerHTML = `
-      <span><i class="dot" style="background:var(--ac-pos)"></i>Fáze A</span>
-      <span><i class="dot" style="background:var(--accent)"></i>Fáze B</span>
-      <span><i class="dot" style="background:var(--dc-out)"></i>Vektor výsledného pole</span>`;
   } else {
-    titleEl.textContent = 'U.S. Patent 568,176 – Rezonanční transformátor (Tesla Coil)';
-    p2Label.innerHTML = 'Naladění LC rezonance: <span id="param2Val">100%</span>';
     p2Range.min = 50; p2Range.max = 100; p2Range.step = 2; p2Range.value = 100;
-    legendBox.innerHTML = `
-      <span><i class="dot" style="background:var(--ac-pos)"></i>Primární LC obvod (nízké U, velký I)</span>
-      <span><i class="dot" style="background:var(--accent)"></i>Sekundární rezonanční cívka (vysoké U)</span>
-      <span><i class="dot" style="background:var(--mag)"></i>Vysokonapěťový výboj</span>`;
   }
-  document.getElementById('theoryText').innerHTML = theoryData[mode];
+  renderTabs();
+  applyModeTexts();
+}
+
+function applyModeTexts() {
+  const m = i18n[lang].modes[currentMode];
+  document.getElementById('simTitle').textContent = m.simTitle;
+  document.getElementById('param2Text').textContent = m.paramLabel;
+  document.getElementById('legendBox').innerHTML = m.legend;
+  document.getElementById('theoryText').innerHTML = m.theory;
   updateLabels();
 }
 
@@ -238,18 +468,17 @@ function updateLabels() {
 
 function togglePause() {
   paused = !paused;
-  document.getElementById('pauseBtn').textContent = paused ? '▶ Pokračovat' : '⏸ Pauza';
+  const t = i18n[lang];
+  document.getElementById('pauseBtn').textContent = paused ? t.resume : t.pause;
 }
 
-// --- EXPORT SCOPE TO PNG ---
 function exportScopePNG() {
   const link = document.createElement('a');
-  link.download = `tesla_osciloskop_${currentMode}.png`;
+  link.download = `tesla_oscilloscope_${currentMode}_${lang}.png`;
   link.href = scopeCanvas.toDataURL('image/png');
   link.click();
 }
 
-// --- DRAWING HELPERS ---
 function drawArrow(ctx, x1, y1, x2, y2, color, width = 3) {
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
@@ -272,7 +501,6 @@ function drawCoil(ctx, x, y, w, h, activeIntensity, satColor) {
   }
 }
 
-// --- ANIMATION ENGINE ---
 const mainCanvas = document.getElementById('mainCanvas');
 const mCtx = mainCanvas.getContext('2d');
 const scopeCanvas = document.getElementById('scopeCanvas');
@@ -294,6 +522,7 @@ function render() {
 }
 
 function drawRectifierSim(p2) {
+  const cTxt = i18n[lang].modes[currentMode].canvas;
   const acVal = Math.sin(time);
   const bias = currentMode === '413353_sat' ? (p2 / 100) : 1.0;
   const phaseOffset = currentMode === '413353_rot' ? (p2 * Math.PI / 180) : 0;
@@ -331,8 +560,8 @@ function drawRectifierSim(p2) {
   drawCoil(mCtx, 260, 244, 120, 42, botPass, '#a855f7');
 
   mCtx.fillStyle = '#cbd5e1'; mCtx.font = '12px sans-serif';
-  mCtx.fillText(currentMode === '413353_sat' ? 'Jádro A (+DC Bias)' : 'Cívka A (Ventil)', 320, 50);
-  mCtx.fillText(currentMode === '413353_sat' ? 'Jádro B (−DC Bias)' : 'Cívka B (Ventil)', 320, 308);
+  mCtx.fillText(cTxt.coreA, 320, 50);
+  mCtx.fillText(cTxt.coreB, 320, 308);
 
   if (currentMode === '413353_rot') {
     const angle = time + phaseOffset;
@@ -359,6 +588,7 @@ function drawRectifierSim(p2) {
 }
 
 function drawRotatingFieldSim(phaseDeg) {
+  const cTxt = i18n[lang].modes['381968_rmf'].canvas;
   const cx = 320, cy = 175, r = 120;
   const phaseRad = (phaseDeg * Math.PI) / 180;
   const iA = Math.sin(time);
@@ -371,15 +601,15 @@ function drawRotatingFieldSim(phaseDeg) {
   mCtx.fillRect(cx - r - 22, cy - 24, 28, 48);
   mCtx.fillRect(cx + r - 6, cy - 24, 28, 48);
   mCtx.fillStyle = '#f8fafc'; mCtx.font = 'bold 12px sans-serif'; mCtx.textAlign = 'center';
-  mCtx.fillText('Fáze A', cx - r - 35, cy + 4);
-  mCtx.fillText('Fáze A', cx + r + 38, cy + 4);
+  mCtx.fillText(cTxt.phA, cx - r - 38, cy + 4);
+  mCtx.fillText(cTxt.phA, cx + r + 40, cy + 4);
 
   mCtx.fillStyle = iB > 0 ? '#38bdf8' : '#6366f1';
   mCtx.fillRect(cx - 24, cy - r - 22, 48, 28);
   mCtx.fillRect(cx - 24, cy + r - 6, 48, 28);
   mCtx.fillStyle = '#f8fafc';
-  mCtx.fillText('Fáze B', cx, cy - r - 28);
-  mCtx.fillText('Fáze B', cx, cy + r + 36);
+  mCtx.fillText(cTxt.phB, cx, cy - r - 28);
+  mCtx.fillText(cTxt.phB, cx, cy + r + 36);
 
   const fieldAngle = Math.atan2(iB, iA);
   mCtx.save(); mCtx.translate(cx, cy); mCtx.rotate(fieldAngle);
@@ -394,13 +624,12 @@ function drawRotatingFieldSim(phaseDeg) {
 }
 
 function drawResonantTransformerSim(tuningPct) {
-  // Rezonanční vazba (100% = plný přenos energie v rázech)
+  const cTxt = i18n[lang].modes['568176_res'].canvas;
   const coupling = Math.pow(tuningPct / 100, 6);
-  const beatEnv = 0.5 - 0.5 * Math.cos(time * 0.35); // Pomalý přenos energie mezi primárem a sekundárem
+  const beatEnv = 0.5 - 0.5 * Math.cos(time * 0.35);
   const primAmp = 1 - beatEnv * coupling * 0.7;
   const secAmp = beatEnv * coupling;
 
-  // Primární LC obvod vlevo (kondenzátor + jiskřiště + primární cívka)
   mCtx.strokeStyle = '#64748b'; mCtx.lineWidth = 3;
   mCtx.beginPath();
   mCtx.moveTo(90, 100); mCtx.lineTo(220, 100);
@@ -409,13 +638,11 @@ function drawResonantTransformerSim(tuningPct) {
   mCtx.moveTo(90, 195); mCtx.lineTo(90, 260);
   mCtx.stroke();
 
-  // Kondenzátor C1
   mCtx.strokeStyle = '#38bdf8'; mCtx.lineWidth = 4;
   mCtx.beginPath(); mCtx.moveTo(72, 165); mCtx.lineTo(108, 165); mCtx.moveTo(72, 195); mCtx.lineTo(108, 195); mCtx.stroke();
   mCtx.fillStyle = '#cbd5e1'; mCtx.font = '12px sans-serif'; mCtx.textAlign = 'center';
-  mCtx.fillText('Primární C₁', 90, 282);
+  mCtx.fillText(cTxt.c1, 90, 282);
 
-  // Jiskřiště (Spark Gap)
   const sparkActive = Math.abs(Math.sin(time * 2)) > 0.6;
   mCtx.fillStyle = '#94a3b8';
   mCtx.beginPath(); mCtx.arc(155, 92, 5, 0, Math.PI * 2); mCtx.arc(155, 108, 5, 0, Math.PI * 2); mCtx.fill();
@@ -423,33 +650,29 @@ function drawResonantTransformerSim(tuningPct) {
     mCtx.strokeStyle = '#fde047'; mCtx.lineWidth = 3;
     mCtx.beginPath(); mCtx.moveTo(155, 92); mCtx.lineTo(148, 100); mCtx.lineTo(162, 100); mCtx.lineTo(155, 108); mCtx.stroke();
   }
-  mCtx.fillText('Jiskřiště', 155, 76);
+  mCtx.fillText(cTxt.gap, 155, 76);
 
-  // Primární cívka L1 (málo závitů, silný vodič)
   mCtx.strokeStyle = `rgba(239, 68, 68, ${0.3 + primAmp * 0.7})`; mCtx.lineWidth = 6;
   for (let i = 0; i < 5; i++) {
     const y = 120 + i * 30;
     mCtx.beginPath(); mCtx.arc(220, y, 16, -Math.PI / 2, Math.PI / 2); mCtx.stroke();
   }
-  mCtx.fillText('Primár L₁ (5 závitů)', 220, 282);
+  mCtx.fillText(cTxt.l1, 220, 282);
 
-  // Magnetické siločáry vazby mezi L1 a L2
   mCtx.strokeStyle = `rgba(168, 85, 247, ${secAmp * 0.8})`; mCtx.lineWidth = 2; mCtx.setLineDash([5, 5]);
   for (let i = 0; i < 4; i++) {
     mCtx.beginPath(); mCtx.moveTo(245, 130 + i * 32); mCtx.lineTo(355, 130 + i * 32); mCtx.stroke();
   }
   mCtx.setLineDash([]);
 
-  // Sekundární rezonanční cívka L2 (mnoho závitů)
   mCtx.fillStyle = '#1e293b'; mCtx.strokeStyle = '#38bdf8'; mCtx.lineWidth = 2;
   mCtx.fillRect(365, 95, 44, 175); mCtx.strokeRect(365, 95, 44, 175);
   mCtx.strokeStyle = `rgba(56, 189, 248, ${0.3 + secAmp * 0.7})`;
   for (let y = 102; y < 268; y += 7) {
     mCtx.beginPath(); mCtx.moveTo(363, y); mCtx.lineTo(411, y); mCtx.stroke();
   }
-  mCtx.fillStyle = '#cbd5e1'; mCtx.fillText('Sekundár L₂ (1000 závitů)', 387, 290);
+  mCtx.fillStyle = '#cbd5e1'; mCtx.fillText(cTxt.l2, 387, 290);
 
-  // Toroidní kapacita nahoře + vysokonapěťový výboj
   mCtx.fillStyle = '#94a3b8';
   mCtx.beginPath(); mCtx.ellipse(387, 82, 42, 13, 0, 0, Math.PI * 2); mCtx.fill();
 
@@ -468,11 +691,12 @@ function drawResonantTransformerSim(tuningPct) {
       mCtx.stroke();
     }
     mCtx.fillStyle = '#f0abfc'; mCtx.font = 'bold 13px sans-serif';
-    mCtx.fillText(`Výstup: ${Math.round(secAmp * 450)} kV (Rezonance!)`, 520, 48);
+    mCtx.fillText(`${cTxt.out}: ${Math.round(secAmp * 450)} kV`, 525, 48);
   }
 }
 
 function drawOscilloscope(p2) {
+  const sTxt = i18n[lang].modes[currentMode].scope;
   const w = scopeCanvas.width, h = scopeCanvas.height;
   sCtx.fillStyle = '#060a14'; sCtx.fillRect(0, 0, w, h);
 
@@ -509,7 +733,6 @@ function drawOscilloscope(p2) {
       } else if (currentMode === '381968_rmf') {
         yVal = pass === 0 ? Math.sin(t) : Math.sin(t - phaseRad);
       } else {
-        // Tesla Coil rázová obálka (beats)
         const beat = 0.5 - 0.5 * Math.cos(t * 0.35);
         const carrier = Math.sin(t * 3.5);
         yVal = pass === 0 ? carrier * (1 - beat * coupling * 0.7) * 0.7 : carrier * beat * coupling * 0.95;
@@ -522,64 +745,20 @@ function drawOscilloscope(p2) {
   }
 
   sCtx.font = '11px sans-serif';
-  if (currentMode === '413353_sat' || currentMode === '413353_rot') {
-    sCtx.fillStyle = '#ef4444'; sCtx.fillText('--- Vstupní AC', 10, 18);
-    sCtx.fillStyle = '#10b981'; sCtx.fillText('— Výstupní DC', 105, 18);
-  } else if (currentMode === '381968_rmf') {
-    sCtx.fillStyle = '#ef4444'; sCtx.fillText('— Fáze A', 10, 18);
-    sCtx.fillStyle = '#38bdf8'; sCtx.fillText(`— Fáze B (${p2}°)`, 75, 18);
-  } else {
-    sCtx.fillStyle = '#ef4444'; sCtx.fillText('— Primár L₁', 10, 18);
-    sCtx.fillStyle = '#38bdf8'; sCtx.fillText(`— Sekundár L₂ (Naladění ${p2}%)`, 95, 18);
-  }
+  sCtx.fillStyle = '#ef4444'; sCtx.fillText(sTxt.l1, 10, 18);
+  sCtx.fillStyle = (currentMode === '413353_sat' || currentMode === '413353_rot') ? '#10b981' : '#38bdf8';
+  sCtx.fillText(sTxt.l2, 110, 18);
 }
 
-// --- INTERACTIVE QUIZ ---
-const quizQuestions = [
-  {
-    q: "1. Jak Tesla v patentu 413,353 (Fig. 2) oddělil kladnou a zápornou půlvlnu AC bez diod?",
-    opts: [
-      "Pomocí stejnosměrného předmagnetování jader, které mění indukční odpor cívek",
-      "Pomocí mechanického třecího komutátoru",
-      "Pomocí chemické baterie zapojené v sérii"
-    ],
-    ans: 0,
-    exp: "Správně! Předmagnetované jádro se v jedné půlvlně přesytí (proud projde) a v opačné půlvlně klade vysoký indukční odpor."
-  },
-  {
-    q: "2. Jaký fázový posun mezi dvěma střídavými proudy je nutný pro vznik rovnoměrného točivého pole (Patent 381,968)?",
-    opts: ["0° (ve fázi)", "90° (čtvrtina periody)", "180° (protifáze)"],
-    ans: 1,
-    exp: "Správně! Dva kolmé páry cívek s fázovým posunem 90° skládají vektor pole o konstantní velikosti, který se plynule otáčí."
-  },
-  {
-    q: "3. Co se stane v Teslově rezonančním transformátoru (Patent 568,176), když rozladíme sekundární LC obvod?",
-    opts: [
-      "Výstupní napětí se ještě zvýší",
-      "Přenos energie se přeruší a výstupní vysoké napětí prudce klesne",
-      "Střídavý proud se změní na stejnosměrný"
-    ],
-    ans: 1,
-    exp: "Správně! Vzduchový transformátor bez železného jádra spoléhá na rezonanční vazbu – při rozladění se energie mezi obvody nepřenáší."
-  },
-  {
-    q: "4. Jaký je hlavní přínos synchronního magnetického ventilu (Patent 413,353 – Fig. 4)?",
-    opts: [
-      "Zvyšuje frekvenci sítě na 1 MHz",
-      "Usměrňuje vysoké proudy bez jiskření na kartáčích změnou vzduchové mezery v magnetickém obvodu",
-      "Slouží k bezdrátovému přenosu zvuku"
-    ],
-    ans: 1,
-    exp: "Správně! Kotva pouze mění reluktanci (magnetický odpor) obvodu bez přerušování elektrického kontaktu."
-  }
-];
-
-const answeredSet = new Set();
-let score = 0;
-
 function renderQuiz() {
+  const t = i18n[lang];
   const cont = document.getElementById('quizContainer');
-  quizQuestions.forEach((item, qIdx) => {
+  cont.innerHTML = '';
+  answeredSet.clear();
+  score = 0;
+  document.getElementById('quizScore').textContent = `${t.scorePrefix}: 0 / ${t.quiz.length}`;
+
+  t.quiz.forEach((item, qIdx) => {
     const card = document.createElement('div');
     card.className = 'q-card';
     card.innerHTML = `<div class="q-title">${item.q}</div>`;
@@ -603,7 +782,7 @@ function renderQuiz() {
           fb.style.color = '#fca5a5';
         }
         fb.textContent = item.exp;
-        document.getElementById('quizScore').textContent = `Skóre: ${score} / ${quizQuestions.length}`;
+        document.getElementById('quizScore').textContent = `${t.scorePrefix}: ${score} / ${t.quiz.length}`;
       };
       card.appendChild(btn);
     });
@@ -612,8 +791,7 @@ function renderQuiz() {
   });
 }
 
-selectPatent('413353_sat', document.querySelector('.tabs .tab-btn'));
-renderQuiz();
+setLang('en');
 render();
 </script>
 </body>
