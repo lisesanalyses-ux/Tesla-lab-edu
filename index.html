@@ -109,7 +109,7 @@ const i18n = {
     title: "Nikola Tesla – Interactive Patent Lab",
     subtitle: "Interactive physics simulations of Tesla's 1888–1900 patents, waveform export & quiz",
     pause: "⏸ Pause", resume: "▶ Resume", speed: "Simulation Speed (Slow-Mo)",
-    scopeTitle: "Live Waveform Oscilloscope", exportBtn: "📷 Save PNG",
+    scopeTitle: "Live Waveform Oscilloscope (90° Grid)", exportBtn: "📷 Save PNG",
     theoryHeader: "Physical Principle & Lab Task", quizHeader: "Knowledge Check (Student Quiz)",
     scorePrefix: "Score",
     footerAuthor: "<strong>Tesla Interactive Patent Lab</strong> • Created for STEM Education by <strong>Lises Analyses</strong>",
@@ -126,17 +126,17 @@ const i18n = {
         ref: "Archive Reference: U.S. Patent No. 413,353 (Granted October 22, 1889)",
         simTitle: "U.S. Patent 413,353 – AC to DC Rectification (Magnetic Saturation)",
         paramLabel: "DC Pre-Magnetization (Bias)",
-        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Output DC</span><span><i class="dot" style="background:var(--mag)"></i>Saturated Core</span>`,
-        theory: `<strong>Method of Obtaining Direct from Alternating Currents (Fig. 2):</strong> AC splits into two branches with iron-core coils pre-magnetized by DC. Positive half-waves saturate Core A (low reactance, passes current) while opposing Core B (blocks current).<br><strong>Task:</strong> Lower DC Bias to 0% and save the PNG graph.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Output Current</span><span><i class="dot" style="background:var(--mag)"></i>Saturated Core</span>`,
+        theory: `<strong>Method of Obtaining Direct from Alternating Currents (Fig. 2):</strong> AC splits into two branches with iron-core coils pre-magnetized by DC. Positive half-waves saturate Core A (low reactance, passes current) while opposing Core B (blocks current). At 0% bias, symmetric impedance passes attenuated AC.<br><strong>Task:</strong> Lower DC Bias to 0% and save the PNG graph.`,
         canvas: { coreA: "Core A (+DC Bias)", coreB: "Core B (−DC Bias)" },
-        scope: { l1: "--- Input AC", l2: "— Output DC" }
+        scope: { l1: "--- Input AC", l2: "— Output Current" }
       },
       '413353_rot': {
         ref: "Archive Reference: U.S. Patent No. 413,353 (Granted October 22, 1889)",
         simTitle: "U.S. Patent 413,353 – Synchronous Magnetic Valve (Fig. 4)",
         paramLabel: "Rotor Phase Angle",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Upper (+DC)</span><span><i class="dot" style="background:var(--ac-neg)"></i>Lower (−DC)</span><span><i class="dot" style="background:var(--mag)"></i>Closed Magnetic Path</span>`,
-        theory: `<strong>Synchronous Inductance Rectifier (Fig. 4):</strong> A rotating iron armature synchronously alters coil reluctance without brush arcing. High inductance blocks one half-wave while open air-gap passes the other.<br><strong>Task:</strong> Shift Rotor Angle to 90° and observe waveform distortion.`,
+        theory: `<strong>Synchronous Inductance Rectifier (Fig. 4):</strong> A rotating iron armature bridges the pole pieces synchronously, altering coil reluctance without brush arcing. High inductance blocks one half-wave while open air-gap passes the other.<br><strong>Task:</strong> Shift Rotor Angle to 90° and observe waveform distortion.`,
         canvas: { coreA: "Coil A (Valve)", coreB: "Coil B (Valve)" },
         scope: { l1: "--- Input AC", l2: "— Output DC" }
       },
@@ -145,7 +145,7 @@ const i18n = {
         simTitle: "U.S. Patent 381,968 – Rotating Magnetic Field (2-Phase)",
         paramLabel: "Phase B Shift Angle",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Phase A</span><span><i class="dot" style="background:var(--accent)"></i>Phase B</span><span><i class="dot" style="background:var(--dc-out)"></i>Resultant Vector</span>`,
-        theory: `<strong>Electro-Magnetic Motor (2-Phase Stator):</strong> Two perpendicular stator coil pairs driven <strong>90°</strong> out of phase create a smooth rotating magnetic field that spins the rotor without brushes.<br><strong>Task:</strong> Set shift to 0°—the rotating field collapses into oscillation.`,
+        theory: `<strong>Electro-Magnetic Motor (2-Phase Stator):</strong> Two perpendicular stator coil pairs driven <strong>90°</strong> out of phase create a smooth rotating magnetic field of constant magnitude that spins the rotor without brushes.<br><strong>Task:</strong> Set shift to 0°—the rotating field collapses into linear oscillation.`,
         canvas: { phA: "Phase A", phB: "Phase B" },
         scope: { l1: "— Phase A", l2: "— Phase B" }
       },
@@ -163,9 +163,9 @@ const i18n = {
         simTitle: "U.S. Patent 645,576 – Wireless Transmission of Electrical Energy",
         paramLabel: "Receiver Resonance Tuning",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Transmitter Tower</span><span><i class="dot" style="background:var(--mag)"></i>Resonant Wave / Ground Return</span><span><i class="dot" style="background:var(--dc-out)"></i>Tuned Receiver Load</span>`,
-        theory: `<strong>System of Transmission of Electrical Energy:</strong> Exciting resonant oscillations between an elevated capacitive terminal and Earth allows a distant <strong>synchronously tuned receiver</strong> to absorb power wirelessly.<br><strong>Task:</strong> Tune receiver from 60% to 100% to light the load fully.`,
+        theory: `<strong>System of Transmission of Electrical Energy:</strong> Exciting resonant oscillations between an elevated capacitive terminal and Earth allows a distant <strong>synchronously tuned receiver</strong> (shifted 90° at resonance) to absorb power wirelessly.<br><strong>Task:</strong> Tune receiver from 60% to 100% to light the load fully.`,
         canvas: { tx: "Transmitter", rx: "Tuned Receiver", earth: "Earth / Ground Return", load: "Load" },
-        scope: { l1: "— Transmitter Wave", l2: "— Received Power" }
+        scope: { l1: "— Transmitter Wave", l2: "— Received Wave (90°)" }
       }
     },
     quiz: [
@@ -179,7 +179,7 @@ const i18n = {
     title: "Nikola Tesla – Kompletní Edukační Laboratoř",
     subtitle: "Interaktivní fyzikální simulace patentů z let 1888–1900, export grafů a ověření znalostí",
     pause: "⏸ Pauza", resume: "▶ Pokračovat", speed: "Rychlost simulace (Slow-Mo)",
-    scopeTitle: "Živý osciloskop průběhů", exportBtn: "📷 Uložit graf (PNG)",
+    scopeTitle: "Živý osciloskop průběhů (Mřížka 90°)", exportBtn: "📷 Uložit graf (PNG)",
     theoryHeader: "Fyzikální princip & Laboratorní úkol", quizHeader: "Ověření znalostí (Studentský kvíz)",
     scorePrefix: "Skóre",
     footerAuthor: "<strong>Tesla Interactive Patent Lab</strong> • Vytvořeno pro výuku fyziky a STEM: <strong>Lises Analyses</strong>",
@@ -196,17 +196,17 @@ const i18n = {
         ref: "Archivní citace: U.S. Patent č. 413,353 (udělen 22. října 1889)",
         simTitle: "U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)",
         paramLabel: "DC Předmagnetování (Bias)",
-        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Výstup DC</span><span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`,
-        theory: `<strong>Způsob získávání stejnosměrného proudu ze střídavého (Fig. 2):</strong> Střídavý proud se dělí do dvou větví s jádry předmagnetovanými DC proudem. Kladná půlvlna přesytí jádro A (projde), zatímco v jádře B působí proti DC poli (zablokuje).<br><strong>Úkol:</strong> Sniž DC Bias na 0 % a ulož PNG graf.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Výstupní proud</span><span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`,
+        theory: `<strong>Způsob získávání stejnosměrného proudu ze střídavého (Fig. 2):</strong> Střídavý proud se dělí do dvou větví s jádry předmagnetovanými DC proudem. Kladná půlvlna přesytí jádro A (projde), zatímco v jádře B působí proti DC poli (zablokuje). Při 0 % Bias prochází symetrický utlumený AC.<br><strong>Úkol:</strong> Sniž DC Bias na 0 % a ulož PNG graf.`,
         canvas: { coreA: "Jádro A (+DC Bias)", coreB: "Jádro B (−DC Bias)" },
-        scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
+        scope: { l1: "--- Vstupní AC", l2: "— Výstupní proud" }
       },
       '413353_rot': {
         ref: "Archivní citace: U.S. Patent č. 413,353 (udělen 22. října 1889)",
         simTitle: "U.S. Patent 413,353 – Synchronní magnetický ventil (Fig. 4)",
         paramLabel: "Fázový úhel rotoru",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Horní (+DC)</span><span><i class="dot" style="background:var(--ac-neg)"></i>Dolní (−DC)</span><span><i class="dot" style="background:var(--mag)"></i>Uzavřený mag. obvod</span>`,
-        theory: `<strong>Synchronní indukční usměrňovač (Fig. 4):</strong> Rotující železná kotva synchronně mění magnetický odpor cívek bez jiskření na kartáčích. Vysoká indukčnost půlvlnu zablokuje, vzduchová mezera ji propustí.<br><strong>Úkol:</strong> Nastav úhel rotoru na 90° a sleduj zkreslení.`,
+        theory: `<strong>Synchronní indukční usměrňovač (Fig. 4):</strong> Rotující železná kotva synchronně přemosťuje pólové nástavce a mění magnetický odpor cívek bez jiskření na kartáčích. Vysoká indukčnost půlvlnu zablokuje, vzduchová mezera ji propustí.<br><strong>Úkol:</strong> Nastav úhel rotoru na 90° a sleduj zkreslení.`,
         canvas: { coreA: "Cívka A (Ventil)", coreB: "Cívka B (Ventil)" },
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
       },
@@ -215,7 +215,7 @@ const i18n = {
         simTitle: "U.S. Patent 381,968 – Princip točivého magnetického pole",
         paramLabel: "Fázový posun Fáze B",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Fáze A</span><span><i class="dot" style="background:var(--accent)"></i>Fáze B</span><span><i class="dot" style="background:var(--dc-out)"></i>Výsledný vektor</span>`,
-        theory: `<strong>Elektromagnetický motor (dvoufázový stator):</strong> Dva kolmé páry cívek napájené proudy s posunem <strong>90°</strong> vytvářejí plynule se otáčející magnetické pole, které roztáčí rotor bez kartáčů.<br><strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí.`,
+        theory: `<strong>Elektromagnetický motor (dvoufázový stator):</strong> Dva kolmé páry cívek napájené proudy s posunem <strong>90°</strong> vytvářejí plynule se otáčející magnetické pole konstantní velikosti, které roztáčí rotor bez kartáčů.<br><strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí.`,
         canvas: { phA: "Fáze A", phB: "Fáze B" },
         scope: { l1: "— Fáze A", l2: "— Fáze B" }
       },
@@ -233,9 +233,9 @@ const i18n = {
         simTitle: "U.S. Patent 645,576 – Bezdrátový přenos energie",
         paramLabel: "Naladění přijímače",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Vysílací věž</span><span><i class="dot" style="background:var(--mag)"></i>Rezonanční vlna / Zemní okruh</span><span><i class="dot" style="background:var(--dc-out)"></i>Naladěný přijímač</span>`,
-        theory: `<strong>Systém přenosu elektrické energie bez vodičů:</strong> Buzením rezonančních oscilací mezi kapacitním terminálem a zemí může vzdálený <strong>synchronně naladěný přijímač</strong> bezdrátově odebírat energii.<br><strong>Úkol:</strong> Přelaď přijímač z 60 % na 100 % a rozsviť zátěž naplno.`,
+        theory: `<strong>Systém přenosu elektrické energie bez vodičů:</strong> Buzením rezonančních oscilací mezi kapacitním terminálem a zemí může vzdálený <strong>synchronně naladěný přijímač</strong> (v rezonanci posunutý o 90°) bezdrátově odebírat energii.<br><strong>Úkol:</strong> Přelaď přijímač z 60 % na 100 % a rozsviť zátěž naplno.`,
         canvas: { tx: "Vysílač", rx: "Naladěný přijímač", earth: "Zemní zpětné vedení", load: "Zátěž" },
-        scope: { l1: "— Vysílaná vlna", l2: "— Přijatý výkon" }
+        scope: { l1: "— Vysílaná vlna", l2: "— Přijatá vlna (90°)" }
       }
     },
     quiz: [
@@ -360,8 +360,8 @@ function drawRectifierSim(p2) {
   const phaseOffset = currentMode === '413353_rot' ? (p2 * Math.PI / 180) : 0;
   let topPass = 0, botPass = 0;
   if (currentMode === '413353_sat') {
-    topPass = acVal > 0 ? acVal * bias : acVal * (1 - bias) * 0.7;
-    botPass = acVal < 0 ? -acVal * bias : -acVal * (1 - bias) * 0.7;
+    topPass = acVal > 0 ? acVal * (0.4 + 0.6 * bias) : acVal * (1 - bias) * 0.4;
+    botPass = acVal < 0 ? -acVal * (0.4 + 0.6 * bias) : -acVal * (1 - bias) * 0.4;
   } else {
     const v = Math.sin(time + phaseOffset);
     topPass = v > 0 ? Math.max(0, acVal) : 0;
@@ -392,14 +392,20 @@ function drawRectifierSim(p2) {
   if (currentMode === '413353_rot') {
     mCtx.save(); mCtx.translate(320, 175); mCtx.rotate(time + phaseOffset);
     mCtx.fillStyle = '#94a3b8'; mCtx.strokeStyle = '#f8fafc';
-    mCtx.fillRect(-11, -52, 22, 104); mCtx.strokeRect(-11, -52, 22, 104);
+    mCtx.fillRect(-12, -74, 24, 148); mCtx.strokeRect(-12, -74, 24, 148);
     mCtx.restore();
   }
 
   const acCol = acVal >= 0 ? '#ef4444' : '#3b82f6';
   if (Math.abs(acVal) > 0.1) acVal > 0 ? drawArrow(mCtx, 95, 175, 155, 175, acCol, 4) : drawArrow(mCtx, 155, 175, 95, 175, acCol, 4);
-  if (topPass > 0.1) { drawArrow(mCtx, 190, 85, 245, 85, '#ef4444', 3 + topPass * 2); drawArrow(mCtx, 395, 85, 455, 85, '#10b981', 3 + topPass * 2); }
-  if (botPass > 0.1) { drawArrow(mCtx, 190, 265, 245, 265, '#3b82f6', 3 + botPass * 2); drawArrow(mCtx, 395, 265, 455, 265, '#10b981', 3 + botPass * 2); }
+  if (Math.abs(topPass) > 0.1) {
+    topPass > 0 ? drawArrow(mCtx, 190, 85, 245, 85, '#ef4444', 3 + Math.abs(topPass) * 2) : drawArrow(mCtx, 245, 85, 190, 85, '#3b82f6', 3 + Math.abs(topPass) * 2);
+    topPass > 0 ? drawArrow(mCtx, 395, 85, 455, 85, '#10b981', 3 + Math.abs(topPass) * 2) : drawArrow(mCtx, 455, 85, 395, 85, '#3b82f6', 3 + Math.abs(topPass) * 2);
+  }
+  if (Math.abs(botPass) > 0.1) {
+    botPass > 0 ? drawArrow(mCtx, 190, 265, 245, 265, '#3b82f6', 3 + Math.abs(botPass) * 2) : drawArrow(mCtx, 245, 265, 190, 265, '#ef4444', 3 + Math.abs(botPass) * 2);
+    botPass > 0 ? drawArrow(mCtx, 395, 265, 455, 265, '#10b981', 3 + Math.abs(botPass) * 2) : drawArrow(mCtx, 455, 265, 395, 265, '#ef4444', 3 + Math.abs(botPass) * 2);
+  }
   if (topPass + botPass > 0.1) drawArrow(mCtx, 480, 175, 540, 175, '#10b981', 4);
 }
 
@@ -516,7 +522,15 @@ function drawWirelessPowerSim(tuningPct) {
 function drawOscilloscope(p2) {
   const sTxt = i18n[lang].modes[currentMode].scope, w = scopeCanvas.width, h = scopeCanvas.height;
   sCtx.fillStyle = '#060a14'; sCtx.fillRect(0, 0, w, h);
-  sCtx.strokeStyle = '#1e293b'; sCtx.lineWidth = 1; sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2); sCtx.stroke();
+
+  // 90-degree phase grid lines
+  sCtx.strokeStyle = '#1e293b'; sCtx.lineWidth = 1;
+  sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2);
+  const step90 = (Math.PI / 2) / 0.03;
+  for (let gx = w; gx > 0; gx -= step90) {
+    sCtx.moveTo(gx, 24); sCtx.lineTo(gx, h);
+  }
+  sCtx.stroke();
 
   const bias = p2 / 100, phaseRad = (p2 * Math.PI) / 180, coupling = Math.pow(p2 / 100, 6);
   for (let pass = 0; pass < 2; pass++) {
@@ -525,15 +539,21 @@ function drawOscilloscope(p2) {
     for (let x = 0; x < w; x++) {
       const t = time - (w - x) * 0.03, ac = Math.sin(t);
       let yVal = 0;
-      if (currentMode === '413353_sat') yVal = pass === 0 ? ac : Math.abs(ac) * bias - (1 - bias) * Math.abs(ac) * 0.5;
-      else if (currentMode === '413353_rot') {
+      if (currentMode === '413353_sat') {
+        // Physically accurate: 100% bias = full rectified DC; 0% bias = attenuated symmetric AC
+        yVal = pass === 0 ? ac : Math.abs(ac) * bias + ac * (1 - bias) * 0.4;
+      } else if (currentMode === '413353_rot') {
         if (pass === 0) yVal = ac;
         else { const v = Math.sin(t + phaseRad); yVal = (v > 0 && ac > 0) ? ac : (v < 0 && ac < 0) ? -ac : 0; }
-      } else if (currentMode === '381968_rmf') yVal = pass === 0 ? Math.sin(t) : Math.sin(t - phaseRad);
-      else if (currentMode === '568176_res') {
+      } else if (currentMode === '381968_rmf') {
+        yVal = pass === 0 ? Math.sin(t) : Math.sin(t - phaseRad);
+      } else if (currentMode === '568176_res') {
         const beat = 0.5 - 0.5 * Math.cos(t * 0.35), car = Math.sin(t * 3.5);
         yVal = pass === 0 ? car * (1 - beat * coupling * 0.7) * 0.7 : car * beat * coupling * 0.95;
-      } else { const wv = Math.sin(t * 2); yVal = pass === 0 ? wv * 0.85 : wv * 0.85 * coupling; }
+      } else {
+        // 90-degree phase shift at resonance for wireless receiver
+        yVal = pass === 0 ? Math.sin(t * 2) * 0.85 : Math.cos(t * 2) * 0.85 * coupling;
+      }
       const py = (h / 2) - yVal * (h * 0.38);
       x === 0 ? sCtx.moveTo(x, py) : sCtx.lineTo(x, py);
     }
