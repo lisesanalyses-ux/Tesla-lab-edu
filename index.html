@@ -11,93 +11,41 @@
     --ac-pos: #ef4444; --ac-neg: #3b82f6; --dc-out: #10b981; --mag: #a855f7;
   }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body {
-    margin: 0; padding: 12px; background: var(--bg); color: var(--text);
-    display: flex; flex-direction: column; gap: 14px; max-width: 1250px; margin-inline: auto;
-  }
-  header {
-    background: var(--panel); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-  }
+  body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); display: flex; flex-direction: column; gap: 14px; max-width: 1250px; margin-inline: auto; }
+  header { background: var(--panel); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
   header h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
   header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
-
-  .lang-switch {
-    display: flex; background: #0b1120; border: 2px solid var(--dc-out); border-radius: 10px; overflow: hidden;
-  }
-  .lang-btn {
-    background: transparent; color: var(--text); border: none; padding: 8px 14px;
-    font-size: 0.85rem; font-weight: 800; cursor: pointer;
-  }
+  .lang-switch { display: flex; background: #0b1120; border: 2px solid var(--dc-out); border-radius: 10px; overflow: hidden; }
+  .lang-btn { background: transparent; color: var(--text); border: none; padding: 8px 14px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
   .lang-btn.active { background: var(--dc-out); color: #022c22; }
-
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
-  .tab-btn {
-    background: #0b1120; color: var(--text); border: 1px solid var(--border);
-    padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-  }
+  .tab-btn { background: #0b1120; color: var(--text); border: 1px solid var(--border); padding: 8px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
   .tab-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
   .btn-success { background: var(--dc-out); color: #022c22; border-color: var(--dc-out); font-weight: 700; }
-
-  .workspace {
-    display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px;
-  }
+  .workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
   @media (max-width: 880px) { .workspace { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .card h2 {
-    margin: 0; font-size: 0.95rem; color: var(--accent); border-bottom: 1px solid var(--border);
-    padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
-
-  canvas {
-    width: 100%; height: auto; background: #060a14; border-radius: 8px;
-    border: 1px solid var(--border); display: block;
-  }
-
-  .controls {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px;
-  }
-  .ctrl-box {
-    background: #0b1120; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 4px;
-  }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { margin: 0; font-size: 0.95rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  canvas { width: 100%; height: auto; background: #060a14; border-radius: 8px; border: 1px solid var(--border); display: block; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .ctrl-box { background: #0b1120; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
   .ctrl-box label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
   input[type="range"] { width: 100%; accent-color: var(--accent); }
-
-  .legend {
-    display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.76rem; background: #0b1120;
-    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
-  }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.76rem; background: #0b1120; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
-
-  .theory-box {
-    background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
-    font-size: 0.84rem; line-height: 1.5;
-  }
+  .theory-box { background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; }
   .theory-box strong { color: var(--accent); }
-  .patent-link {
-    display: inline-block; margin-top: 8px; color: var(--dc-out); font-weight: 700; text-decoration: none;
-  }
-  .patent-link:hover { text-decoration: underline; }
-
-  .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-  .q-card {
-    background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .q-title { font-weight: 700; font-size: 0.86rem; color: #f8fafc; }
-  .q-opt {
-    text-align: left; background: #162032; color: var(--text); border: 1px solid var(--border);
-    padding: 8px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;
-  }
+  .patent-link { display: inline-block; margin-top: 8px; color: var(--dc-out); font-weight: 700; text-decoration: none; }
+  .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .q-card { background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .q-title { font-weight: 700; font-size: 0.84rem; }
+  .q-opt { text-align: left; background: #162032; color: var(--text); border: 1px solid var(--border); padding: 8px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; }
   .q-opt:hover { border-color: var(--accent); }
   .q-opt.correct { background: #064e3b; border-color: #10b981; color: #a7f3d0; font-weight: 600; }
   .q-opt.wrong { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
-  .q-feedback { font-size: 0.78rem; color: var(--muted); min-height: 18px; }
+  .q-feedback { font-size: 0.76rem; color: var(--muted); min-height: 18px; }
+  footer { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -105,9 +53,9 @@
 <header>
   <div>
     <h1 id="uiTitle">Nikola Tesla – Interactive Patent Lab</h1>
-    <p id="uiSubtitle">Interactive physics simulations of Tesla's 1888–1896 patents, waveform export & quiz</p>
+    <p id="uiSubtitle">Interactive physics simulations of Tesla's 1888–1900 patents, waveform export & quiz</p>
   </div>
-  <div class="lang-switch" title="Switch Language / Přepnout jazyk">
+  <div class="lang-switch">
     <button class="lang-btn active" id="langEN" onclick="setLang('en')">🇬🇧 ENGLISH</button>
     <button class="lang-btn" id="langCZ" onclick="setLang('cz')">🇨🇿 ČEŠTINA</button>
   </div>
@@ -116,18 +64,12 @@
 
 <div class="workspace">
   <div class="card">
-    <h2>
-      <span id="simTitle"></span>
-      <button class="tab-btn" id="pauseBtn" onclick="togglePause()"></button>
-    </h2>
-
+    <h2><span id="simTitle"></span><button class="tab-btn" id="pauseBtn" onclick="togglePause()"></button></h2>
     <canvas id="mainCanvas" width="640" height="350"></canvas>
-
     <div class="legend" id="legendBox"></div>
-
     <div class="controls">
       <div class="ctrl-box">
-        <label><span id="speedLabel">Simulation Speed (Slow-Mo)</span>: <span id="speedVal">1.0×</span></label>
+        <label><span id="speedLabel">Simulation Speed</span>: <span id="speedVal">1.0×</span></label>
         <input type="range" id="speedRange" min="0.1" max="2.5" step="0.1" value="1.0" oninput="updateLabels()">
       </div>
       <div class="ctrl-box">
@@ -139,13 +81,9 @@
 
   <div style="display:flex; flex-direction:column; gap:12px;">
     <div class="card">
-      <h2>
-        <span id="scopeTitle">Live Waveform Oscilloscope</span>
-        <button class="tab-btn btn-success" id="exportBtn" onclick="exportScopePNG()">📷 Save PNG</button>
-      </h2>
+      <h2><span id="scopeTitle">Live Waveform Oscilloscope</span><button class="tab-btn btn-success" id="exportBtn" onclick="exportScopePNG()">📷 Save PNG</button></h2>
       <canvas id="scopeCanvas" width="460" height="195"></canvas>
     </div>
-
     <div class="card">
       <h2><span id="theoryHeader">Physical Principle & Lab Task</span></h2>
       <div class="theory-box" id="theoryText"></div>
@@ -154,54 +92,43 @@
 </div>
 
 <div class="card">
-  <h2>
-    <span id="quizHeader">Knowledge Check (Interactive Student Quiz)</span>
-    <span id="quizScore" style="font-size:0.82rem; color:var(--dc-out);"></span>
-  </h2>
+  <h2><span id="quizHeader">Knowledge Check</span><span id="quizScore" style="font-size:0.82rem; color:var(--dc-out);"></span></h2>
   <div class="quiz-grid" id="quizContainer"></div>
 </div>
 
+<footer>
+  <div id="footerAuthor"><strong>Tesla Interactive Patent Lab</strong> • Created for STEM Education by <strong>Lises Analyses</strong></div>
+  <div><a href="https://github.com" target="_blank" rel="noopener">GitHub Repository</a> • <span id="footerLicense">MIT License</span></div>
+</footer>
+
 <script>
-let lang = 'en';
-let currentMode = '413353_sat';
-let paused = false;
-let time = 0;
-let score = 0;
+let lang = 'en', currentMode = '413353_sat', paused = false, time = 0, score = 0;
 const answeredSet = new Set();
 
 const i18n = {
   en: {
     title: "Nikola Tesla – Interactive Patent Lab",
-    subtitle: "Interactive physics simulations of Tesla's 1888–1896 patents, waveform export & quiz",
-    pause: "⏸ Pause",
-    resume: "▶ Resume",
-    speed: "Simulation Speed (Slow-Mo)",
-    scopeTitle: "Live Waveform Oscilloscope",
-    exportBtn: "📷 Save PNG",
-    theoryHeader: "Physical Principle & Lab Task",
-    quizHeader: "Knowledge Check (Interactive Student Quiz)",
-    scorePrefix: "Score",
-    patentLinkText: "📄 View Original Patent on Google Patents →",
+    subtitle: "Interactive physics simulations of Tesla's 1888–1900 patents, waveform export & quiz",
+    pause: "⏸ Pause", resume: "▶ Resume", speed: "Simulation Speed (Slow-Mo)",
+    scopeTitle: "Live Waveform Oscilloscope", exportBtn: "📷 Save PNG",
+    theoryHeader: "Physical Principle & Lab Task", quizHeader: "Knowledge Check (Student Quiz)",
+    scorePrefix: "Score", patentLinkText: "📄 View Original Patent on Google Patents →",
+    footerAuthor: "<strong>Tesla Interactive Patent Lab</strong> • Created for STEM Education by <strong>Lises Analyses</strong>",
+    footerLicense: "Open Educational Resource (MIT License)",
     tabs: [
-      { id: '413353_sat', label: "1. Magnetic Saturation AC→DC (413,353)" },
+      { id: '413353_sat', label: "1. Magnetic Saturation (413,353)" },
       { id: '413353_rot', label: "2. Synchronous Valve (413,353)" },
-      { id: '381968_rmf', label: "3. Rotating Magnetic Field (381,968)" },
-      { id: '568176_res', label: "4. Resonant Transformer (568,176)" }
+      { id: '381968_rmf', label: "3. Rotating Field (381,968)" },
+      { id: '568176_res', label: "4. Resonant Coil (568,176)" },
+      { id: '645576_wpt', label: "5. Wireless Power (645,576)" }
     ],
     modes: {
       '413353_sat': {
         url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – AC to DC Rectification (Magnetic Saturation)",
         paramLabel: "DC Pre-Magnetization (Bias)",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Positive Half-Wave (+AC)</span>
-          <span><i class="dot" style="background:var(--ac-neg)"></i>Negative Half-Wave (−AC)</span>
-          <span><i class="dot" style="background:var(--dc-out)"></i>Output DC Current</span>
-          <span><i class="dot" style="background:var(--mag)"></i>Saturated Core (Low Reactance)</span>`,
-        theory: `
-          <strong>U.S. Patent 413,353 (Oct 22, 1889) – Fig. 2: Magnetic Saturation</strong><br>
-          Alternating current splits into two parallel branches with iron-core coils pre-magnetized by a DC source. The positive half-wave drives Core A into magnetic saturation (lowering its inductive reactance so current passes), while opposing the DC field in Core B (creating high reactance that blocks it).<br>
-          <strong>Lab Task:</strong> Lower <em>DC Pre-Magnetization</em> to 0% and save the oscilloscope PNG to document the loss of rectification.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Output DC</span><span><i class="dot" style="background:var(--mag)"></i>Saturated Core</span>`,
+        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 2:</strong> AC splits into two branches with iron-core coils pre-magnetized by DC. Positive half-waves saturate Core A (low reactance, passes current) while opposing Core B (blocks current).<br><strong>Task:</strong> Lower DC Bias to 0% and save the PNG graph.`,
         canvas: { coreA: "Core A (+DC Bias)", coreB: "Core B (−DC Bias)" },
         scope: { l1: "--- Input AC", l2: "— Output DC" }
       },
@@ -209,14 +136,8 @@ const i18n = {
         url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – Synchronous Magnetic Valve (Fig. 4)",
         paramLabel: "Rotor Phase Angle",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Upper Branch (+DC)</span>
-          <span><i class="dot" style="background:var(--ac-neg)"></i>Lower Branch (−DC)</span>
-          <span><i class="dot" style="background:var(--mag)"></i>Closed Magnetic Circuit (Blocked)</span>`,
-        theory: `
-          <strong>U.S. Patent 413,353 (Oct 22, 1889) – Fig. 4: Synchronous Magnetic Valve</strong><br>
-          Instead of sparking mechanical commutators, a rotating iron armature synchronously opens and closes the magnetic reluctance of two coils. When closed, high inductance blocks the AC half-wave; when open, low inductance lets it pass.<br>
-          <strong>Lab Task:</strong> Shift the <em>Rotor Phase Angle</em> to 90° and observe the waveform distortion.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Upper (+DC)</span><span><i class="dot" style="background:var(--ac-neg)"></i>Lower (−DC)</span><span><i class="dot" style="background:var(--mag)"></i>Closed Magnetic Path</span>`,
+        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 4:</strong> A rotating iron armature synchronously alters coil reluctance without brush arcing. High inductance blocks one half-wave while open air-gap passes the other.<br><strong>Task:</strong> Shift Rotor Angle to 90° and observe waveform distortion.`,
         canvas: { coreA: "Coil A (Valve)", coreB: "Coil B (Valve)" },
         scope: { l1: "--- Input AC", l2: "— Output DC" }
       },
@@ -224,14 +145,8 @@ const i18n = {
         url: "https://google.com",
         simTitle: "U.S. Patent 381,968 – Rotating Magnetic Field (2-Phase)",
         paramLabel: "Phase B Shift Angle",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Phase A (Horizontal Coils)</span>
-          <span><i class="dot" style="background:var(--accent)"></i>Phase B (Vertical Coils)</span>
-          <span><i class="dot" style="background:var(--dc-out)"></i>Resultant Magnetic Field Vector</span>`,
-        theory: `
-          <strong>U.S. Patent 381,968 (May 1, 1888) – Electro-Magnetic Motor</strong><br>
-          Feeding two perpendicular pairs of stator coils with alternating currents shifted by <strong>90°</strong> creates a smooth, rotating magnetic field of constant magnitude that induces currents in the rotor without brushes.<br>
-          <strong>Lab Task:</strong> Set the phase shift to 0°—the rotating field collapses into a pulsating oscillation.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Phase A</span><span><i class="dot" style="background:var(--accent)"></i>Phase B</span><span><i class="dot" style="background:var(--dc-out)"></i>Resultant Vector</span>`,
+        theory: `<strong>U.S. Patent 381,968 (1888):</strong> Two perpendicular stator coil pairs driven <strong>90°</strong> out of phase create a smooth rotating magnetic field that spins the rotor without brushes.<br><strong>Task:</strong> Set shift to 0°—the rotating field collapses into oscillation.`,
         canvas: { phA: "Phase A", phB: "Phase B" },
         scope: { l1: "— Phase A", l2: "— Phase B" }
       },
@@ -239,89 +154,51 @@ const i18n = {
         url: "https://google.com",
         simTitle: "U.S. Patent 568,176 – Resonant Transformer (Tesla Coil)",
         paramLabel: "LC Resonance Tuning",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Primary LC Circuit (Low V, High I)</span>
-          <span><i class="dot" style="background:var(--accent)"></i>Secondary Resonant Coil (High V)</span>
-          <span><i class="dot" style="background:var(--mag)"></i>High-Voltage Discharge</span>`,
-        theory: `
-          <strong>U.S. Patent 568,176 (Sep 22, 1896) – Apparatus for Producing Electric Currents of High Frequency</strong><br>
-          Using loosely coupled air-core LC circuits tuned to the <strong>exact same resonant frequency (100%)</strong>, energy transfers back and forth in beats from the primary capacitor/coil into the secondary coil, stepping up voltage dramatically.<br>
-          <strong>Lab Task:</strong> Detune <em>LC Resonance Tuning</em> from 100% down to 76% and watch the output voltage collapse.`,
-        canvas: { c1: "Primary C₁", gap: "Spark Gap", l1: "Primary L₁ (5 turns)", l2: "Secondary L₂ (1000 turns)", out: "Output" },
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Primary LC</span><span><i class="dot" style="background:var(--accent)"></i>Secondary Coil</span><span><i class="dot" style="background:var(--mag)"></i>HV Discharge</span>`,
+        theory: `<strong>U.S. Patent 568,176 (1896):</strong> Loosely coupled air-core LC circuits tuned to the <strong>same resonant frequency (100%)</strong> transfer energy in beats from primary to secondary, stepping up voltage dramatically.<br><strong>Task:</strong> Detune LC Resonance to 76% and watch output collapse.`,
+        canvas: { c1: "Primary C₁", gap: "Spark Gap", l1: "Primary L₁", l2: "Secondary L₂", out: "Output" },
         scope: { l1: "— Primary L₁", l2: "— Secondary L₂" }
+      },
+      '645576_wpt': {
+        url: "https://google.com",
+        simTitle: "U.S. Patent 645,576 – Wireless Transmission of Electrical Energy (1900)",
+        paramLabel: "Receiver Resonance Tuning",
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Transmitter Tower</span><span><i class="dot" style="background:var(--mag)"></i>Resonant Wave / Ground Return</span><span><i class="dot" style="background:var(--dc-out)"></i>Tuned Receiver Load</span>`,
+        theory: `<strong>U.S. Patent 645,576 (1900):</strong> Exciting resonant oscillations between an elevated capacitive terminal and Earth allows a distant <strong>synchronously tuned receiver</strong> to absorb power wirelessly.<br><strong>Task:</strong> Tune receiver from 60% to 100% to light the load fully.`,
+        canvas: { tx: "Transmitter", rx: "Tuned Receiver", earth: "Earth / Ground Return", load: "Load" },
+        scope: { l1: "— Transmitter Wave", l2: "— Received Power" }
       }
     },
     quiz: [
-      {
-        q: "1. How did Tesla separate positive and negative AC half-waves without diodes in Patent 413,353 (Fig. 2)?",
-        opts: [
-          "By DC pre-magnetization of iron cores, creating asymmetric inductive reactance",
-          "By using a sliding mechanical friction commutator",
-          "By connecting a chemical battery in series with the load"
-        ],
-        ans: 0,
-        exp: "Correct! Pre-magnetizing the core saturates it during one half-wave (allowing current through) while opposing the field during the opposite half-wave."
-      },
-      {
-        q: "2. What phase angle between two AC currents produces a uniform rotating magnetic field (Patent 381,968)?",
-        opts: ["0° (in phase)", "90° (quarter cycle)", "180° (anti-phase)"],
-        ans: 1,
-        exp: "Correct! Perpendicular coils driven 90° out of phase generate a constant-magnitude rotating magnetic vector."
-      },
-      {
-        q: "3. What happens in a Tesla Resonant Transformer (Patent 568,176) when the secondary LC circuit is detuned?",
-        opts: [
-          "Output voltage increases even further",
-          "Resonant energy transfer stops and high-voltage output drops sharply",
-          "Alternating current turns into direct current"
-        ],
-        ans: 1,
-        exp: "Correct! Air-core resonant transformers rely on matched LC frequencies; detuning breaks the resonant energy buildup."
-      },
-      {
-        q: "4. What is the main advantage of the synchronous magnetic valve (Patent 413,353 – Fig. 4)?",
-        opts: [
-          "It steps frequency up to 1 MHz",
-          "It rectifies high currents without brush arcing by varying magnetic reluctance",
-          "It transmits audio wirelessly"
-        ],
-        ans: 1,
-        exp: "Correct! The rotating armature varies the magnetic air gap without ever breaking a physical electrical contact."
-      }
+      { q: "1. How did Tesla separate AC half-waves without diodes (Patent 413,353)?", opts: ["DC core pre-magnetization (asymmetric reactance)", "Mechanical friction commutator", "Series chemical battery"], ans: 0, exp: "Correct! Pre-magnetized cores saturate in one half-wave and block the opposite half-wave." },
+      { q: "2. Which phase shift creates a uniform rotating magnetic field (Patent 381,968)?", opts: ["0°", "90°", "180°"], ans: 1, exp: "Correct! Perpendicular coils shifted by 90° create a constant rotating vector." },
+      { q: "3. What happens when a Tesla Coil secondary is detuned (Patent 568,176)?", opts: ["Voltage rises higher", "Resonant energy transfer stops and HV drops", "AC becomes DC"], ans: 1, exp: "Correct! Air-core resonant transformers require matched LC frequencies." },
+      { q: "4. What is essential for wireless power reception (Patent 645,576)?", opts: ["Matching receiver resonant frequency to transmitter", "Thick overhead copper wire", "Permanent magnets"], ans: 0, exp: "Correct! Resonant tuning allows efficient energy absorption." }
     ]
   },
   cz: {
     title: "Nikola Tesla – Kompletní Edukační Laboratoř",
-    subtitle: "Interaktivní fyzikální simulace patentů z let 1888–1896, export grafů a ověření znalostí",
-    pause: "⏸ Pauza",
-    resume: "▶ Pokračovat",
-    speed: "Rychlost simulace (Slow-Mo)",
-    scopeTitle: "Živý osciloskop průběhů",
-    exportBtn: "📷 Uložit graf (PNG)",
-    theoryHeader: "Fyzikální princip & Laboratorní úkol",
-    quizHeader: "Ověření znalostí (Interaktivní studentský kvíz)",
-    scorePrefix: "Skóre",
-    patentLinkText: "📄 Zobrazit originální patent na Google Patents →",
+    subtitle: "Interaktivní fyzikální simulace patentů z let 1888–1900, export grafů a ověření znalostí",
+    pause: "⏸ Pauza", resume: "▶ Pokračovat", speed: "Rychlost simulace (Slow-Mo)",
+    scopeTitle: "Živý osciloskop průběhů", exportBtn: "📷 Uložit graf (PNG)",
+    theoryHeader: "Fyzikální princip & Laboratorní úkol", quizHeader: "Ověření znalostí (Studentský kvíz)",
+    scorePrefix: "Skóre", patentLinkText: "📄 Zobrazit originální patent na Google Patents →",
+    footerAuthor: "<strong>Tesla Interactive Patent Lab</strong> • Vytvořeno pro výuku fyziky a STEM: <strong>Lises Analyses</strong>",
+    footerLicense: "Otevřený vzdělávací zdroj (Licence MIT)",
     tabs: [
       { id: '413353_sat', label: "1. Saturace AC→DC (413,353)" },
       { id: '413353_rot', label: "2. Magnetický ventil (413,353)" },
       { id: '381968_rmf', label: "3. Točivé pole (381,968)" },
-      { id: '568176_res', label: "4. Rezonanční transformátor (568,176)" }
+      { id: '568176_res', label: "4. Rezonanční cívka (568,176)" },
+      { id: '645576_wpt', label: "5. Bezdrátový přenos (645,576)" }
     ],
     modes: {
       '413353_sat': {
         url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)",
         paramLabel: "DC Předmagnetování (Bias)",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Kladná půlvlna (+AC)</span>
-          <span><i class="dot" style="background:var(--ac-neg)"></i>Záporná půlvlna (−AC)</span>
-          <span><i class="dot" style="background:var(--dc-out)"></i>Výstupní DC proud</span>
-          <span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`,
-        theory: `
-          <strong>U.S. Patent 413,353 (1889) – Fig. 2: Magnetická saturace</strong><br>
-          Střídavý proud (AC) se dělí do dvou větví s cívkami předmagnetovanými stejnosměrným proudem (DC). Kladná půlvlna přesytí horní jádro (klesne indukční odpor a proud projde), zatímco ve spodním jádře působí proti DC poli a je zablokována.<br>
-          <strong>Úkol:</strong> Sniž <em>DC Předmagnetování</em> na 0 % a ulož si snímek osciloskopu jako důkaz ztráty usměrnění.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Výstup DC</span><span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`,
+        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 2:</strong> Střídavý proud se dělí do dvou větví s jádry předmagnetovanými DC proudem. Kladná půlvlna přesytí jádro A (projde), zatímco v jádře B působí proti DC poli (zablokuje).<br><strong>Úkol:</strong> Sniž DC Bias na 0 % a ulož PNG graf.`,
         canvas: { coreA: "Jádro A (+DC Bias)", coreB: "Jádro B (−DC Bias)" },
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
       },
@@ -329,14 +206,8 @@ const i18n = {
         url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – Synchronní magnetický ventil (Fig. 4)",
         paramLabel: "Fázový úhel rotoru",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Horní větev (+DC)</span>
-          <span><i class="dot" style="background:var(--ac-neg)"></i>Dolní větev (−DC)</span>
-          <span><i class="dot" style="background:var(--mag)"></i>Uzavřený magnetický obvod</span>`,
-        theory: `
-          <strong>U.S. Patent 413,353 (1889) – Fig. 4: Synchronní magnetický ventil</strong><br>
-          Rotující železná kotva střídavě uzavírá magnetický obvod horní a dolní cívky synchronně se sítí. Uzavřený magnetický obvod má obrovskou indukčnost a proud nepropustí, zatímco otevřený obvod se vzduchovou mezerou proud propustí.<br>
-          <strong>Úkol:</strong> Změň <em>Fázový úhel rotoru</em> na 90° a pozoruj, jak se změní tvar výstupního napětí.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Horní (+DC)</span><span><i class="dot" style="background:var(--ac-neg)"></i>Dolní (−DC)</span><span><i class="dot" style="background:var(--mag)"></i>Uzavřený mag. obvod</span>`,
+        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 4:</strong> Rotující železná kotva synchronně mění magnetický odpor cívek bez jiskření na kartáčích. Vysoká indukčnost půlvlnu zablokuje, vzduchová mezera ji propustí.<br><strong>Úkol:</strong> Nastav úhel rotoru na 90° a sleduj zkreslení.`,
         canvas: { coreA: "Cívka A (Ventil)", coreB: "Cívka B (Ventil)" },
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
       },
@@ -344,14 +215,8 @@ const i18n = {
         url: "https://google.com",
         simTitle: "U.S. Patent 381,968 – Princip točivého magnetického pole",
         paramLabel: "Fázový posun Fáze B",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Fáze A</span>
-          <span><i class="dot" style="background:var(--accent)"></i>Fáze B</span>
-          <span><i class="dot" style="background:var(--dc-out)"></i>Vektor výsledného pole</span>`,
-        theory: `
-          <strong>U.S. Patent 381,968 (1888) – Točivé magnetické pole</strong><br>
-          Dva kolmé páry cívek napájené střídavými proudy s fázovým posunem <strong>90°</strong> vytvářejí výsledné magnetické pole konstantní velikosti, které se plynule otáčí a roztáčí rotor bez kartáčů.<br>
-          <strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí a rotor začne jen kmitat.`,
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Fáze A</span><span><i class="dot" style="background:var(--accent)"></i>Fáze B</span><span><i class="dot" style="background:var(--dc-out)"></i>Výsledný vektor</span>`,
+        theory: `<strong>U.S. Patent 381,968 (1888):</strong> Dva kolmé páry cívek napájené proudy s posunem <strong>90°</strong> vytvářejí plynule se otáčející magnetické pole, které roztáčí rotor bez kartáčů.<br><strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí.`,
         canvas: { phA: "Fáze A", phB: "Fáze B" },
         scope: { l1: "— Fáze A", l2: "— Fáze B" }
       },
@@ -359,55 +224,26 @@ const i18n = {
         url: "https://google.com",
         simTitle: "U.S. Patent 568,176 – Rezonanční transformátor (Tesla Coil)",
         paramLabel: "Naladění LC rezonance",
-        legend: `
-          <span><i class="dot" style="background:var(--ac-pos)"></i>Primární LC obvod (nízké U, velký I)</span>
-          <span><i class="dot" style="background:var(--accent)"></i>Sekundární rezonanční cívka (vysoké U)</span>
-          <span><i class="dot" style="background:var(--mag)"></i>Vysokonapěťový výboj</span>`,
-        theory: `
-          <strong>U.S. Patent 568,176 (1896) – Rezonanční transformátor (Tesla Coil)</strong><br>
-          Na rozdíl od běžného transformátoru s železným jádrem zde Tesla využívá dva volně vázané vzduchové LC obvody naladěné na <strong>shodnou rezonanční frekvenci (100 %)</strong>. Energie se postupně přelévá z primární cívky do sekundární.<br>
-          <strong>Úkol:</strong> Rozlaď <em>Naladění LC rezonance</em> z 100 % na 76 % a sleduj na osciloskopu prudký pokles napětí!`,
-        canvas: { c1: "Primární C₁", gap: "Jiskřiště", l1: "Primár L₁ (5 závitů)", l2: "Sekundár L₂ (1000 závitů)", out: "Výstup" },
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Primární LC</span><span><i class="dot" style="background:var(--accent)"></i>Sekundární cívka</span><span><i class="dot" style="background:var(--mag)"></i>VN výboj</span>`,
+        theory: `<strong>U.S. Patent 568,176 (1896):</strong> Dva vzduchové LC obvody naladěné na <strong>shodnou rezonanční frekvenci (100 %)</strong> přenášejí energii v rázech z primáru do sekundáru.<br><strong>Úkol:</strong> Rozlaď LC rezonanci na 76 % a sleduj pokles napětí.`,
+        canvas: { c1: "Primární C₁", gap: "Jiskřiště", l1: "Primár L₁", l2: "Sekundár L₂", out: "Výstup" },
         scope: { l1: "— Primár L₁", l2: "— Sekundár L₂" }
+      },
+      '645576_wpt': {
+        url: "https://google.com",
+        simTitle: "U.S. Patent 645,576 – Bezdrátový přenos energie (1900)",
+        paramLabel: "Naladění přijímače",
+        legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Vysílací věž</span><span><i class="dot" style="background:var(--mag)"></i>Rezonanční vlna / Zemní okruh</span><span><i class="dot" style="background:var(--dc-out)"></i>Naladěný přijímač</span>`,
+        theory: `<strong>U.S. Patent 645,576 (1900):</strong> Buzením rezonančních oscilací mezi kapacitním terminálem a zemí může vzdálený <strong>synchronně naladěný přijímač</strong> bezdrátově odebírat energii.<br><strong>Úkol:</strong> Přelaď přijímač z 60 % na 100 % a rozsviť zátěž naplno.`,
+        canvas: { tx: "Vysílač", rx: "Naladěný přijímač", earth: "Zemní zpětné vedení", load: "Zátěž" },
+        scope: { l1: "— Vysílaná vlna", l2: "— Přijatý výkon" }
       }
     },
     quiz: [
-      {
-        q: "1. Jak Tesla v patentu 413,353 (Fig. 2) oddělil kladnou a zápornou půlvlnu AC bez diod?",
-        opts: [
-          "Pomocí stejnosměrného předmagnetování jader, které mění indukční odpor cívek",
-          "Pomocí mechanického třecího komutátoru",
-          "Pomocí chemické baterie zapojené v sérii"
-        ],
-        ans: 0,
-        exp: "Správně! Předmagnetované jádro se v jedné půlvlně přesytí (proud projde) a v opačné půlvlně klade vysoký indukční odpor."
-      },
-      {
-        q: "2. Jaký fázový posun mezi dvěma střídavými proudy je nutný pro vznik rovnoměrného točivého pole (Patent 381,968)?",
-        opts: ["0° (ve fázi)", "90° (čtvrtina periody)", "180° (protifáze)"],
-        ans: 1,
-        exp: "Správně! Dva kolmé páry cívek s fázovým posunem 90° skládají vektor pole o konstantní velikosti, který se plynule otáčí."
-      },
-      {
-        q: "3. Co se stane v Teslově rezonančním transformátoru (Patent 568,176), když rozladíme sekundární LC obvod?",
-        opts: [
-          "Výstupní napětí se ještě zvýší",
-          "Přenos energie se přeruší a výstupní vysoké napětí prudce klesne",
-          "Střídavý proud se změní na stejnosměrný"
-        ],
-        ans: 1,
-        exp: "Správně! Vzduchový transformátor bez železného jádra spoléhá na rezonanční vazbu – při rozladění se energie mezi obvody nepřenáší."
-      },
-      {
-        q: "4. Jaký je hlavní přínos synchronního magnetického ventilu (Patent 413,353 – Fig. 4)?",
-        opts: [
-          "Zvyšuje frekvenci sítě na 1 MHz",
-          "Usměrňuje vysoké proudy bez jiskření na kartáčích změnou vzduchové mezery v magnetickém obvodu",
-          "Slouží k bezdrátovému přenosu zvuku"
-        ],
-        ans: 1,
-        exp: "Správně! Kotva pouze mění reluktanci (magnetický odpor) obvodu bez přerušování elektrického kontaktu."
-      }
+      { q: "1. Jak Tesla oddělil půlvlny AC bez diod (Patent 413,353)?", opts: ["DC předmagnetováním jader (asymetrická reaktance)", "Mechanickým komutátorem", "Baterií v sérii"], ans: 0, exp: "Správně! Předmagnetované jádro se v jedné půlvlně přesytí a druhou zablokuje." },
+      { q: "2. Jaký fázový posun vytváří rovnoměrné točivé pole (Patent 381,968)?", opts: ["0°", "90°", "180°"], ans: 1, exp: "Správně! Kolmé cívky s posunem 90° skládají konstantní rotující vektor." },
+      { q: "3. Co se stane při rozladění sekundáru Teslovy cívky (Patent 568,176)?", opts: ["Napětí ještě vzroste", "Přenos energie se přeruší a VN klesne", "AC se změní na DC"], ans: 1, exp: "Správně! Vzduchový transformátor vyžaduje shodu rezonančních frekvencí." },
+      { q: "4. Co je nutné pro bezdrátový příjem energie (Patent 645,576)?", opts: ["Naladění přijímače na frekvenci vysílače", "Silný měděný kabel", "Permanentní magnety"], ans: 0, exp: "Správně! Pouze rezonančně naladěný přijímač účinně absorbuje energii." }
     ]
   }
 };
@@ -417,7 +253,6 @@ function setLang(newLang) {
   document.documentElement.lang = lang;
   document.getElementById('langEN').className = lang === 'en' ? 'lang-btn active' : 'lang-btn';
   document.getElementById('langCZ').className = lang === 'cz' ? 'lang-btn active' : 'lang-btn';
-
   const t = i18n[lang];
   document.getElementById('uiTitle').textContent = t.title;
   document.getElementById('uiSubtitle').textContent = t.subtitle;
@@ -427,10 +262,9 @@ function setLang(newLang) {
   document.getElementById('theoryHeader').textContent = t.theoryHeader;
   document.getElementById('quizHeader').textContent = t.quizHeader;
   document.getElementById('pauseBtn').textContent = paused ? t.resume : t.pause;
-
-  renderTabs();
-  applyModeTexts();
-  renderQuiz();
+  document.getElementById('footerAuthor').innerHTML = t.footerAuthor;
+  document.getElementById('footerLicense').textContent = t.footerLicense;
+  renderTabs(); applyModeTexts(); renderQuiz();
 }
 
 function renderTabs() {
@@ -447,23 +281,16 @@ function renderTabs() {
 
 function selectPatent(mode) {
   currentMode = mode;
-  const p2Range = document.getElementById('param2Range');
-  if (mode === '413353_sat') {
-    p2Range.min = 0; p2Range.max = 100; p2Range.step = 5; p2Range.value = 80;
-  } else if (mode === '413353_rot') {
-    p2Range.min = -90; p2Range.max = 90; p2Range.step = 5; p2Range.value = 0;
-  } else if (mode === '381968_rmf') {
-    p2Range.min = 0; p2Range.max = 180; p2Range.step = 5; p2Range.value = 90;
-  } else {
-    p2Range.min = 50; p2Range.max = 100; p2Range.step = 2; p2Range.value = 100;
-  }
-  renderTabs();
-  applyModeTexts();
+  const p2 = document.getElementById('param2Range');
+  if (mode === '413353_sat') { p2.min = 0; p2.max = 100; p2.step = 5; p2.value = 80; }
+  else if (mode === '413353_rot') { p2.min = -90; p2.max = 90; p2.step = 5; p2.value = 0; }
+  else if (mode === '381968_rmf') { p2.min = 0; p2.max = 180; p2.step = 5; p2.value = 90; }
+  else { p2.min = 50; p2.max = 100; p2.step = 2; p2.value = 100; }
+  renderTabs(); applyModeTexts();
 }
 
 function applyModeTexts() {
-  const t = i18n[lang];
-  const m = t.modes[currentMode];
+  const t = i18n[lang], m = t.modes[currentMode];
   document.getElementById('simTitle').textContent = m.simTitle;
   document.getElementById('param2Text').textContent = m.paramLabel;
   document.getElementById('legendBox').innerHTML = m.legend;
@@ -474,14 +301,12 @@ function applyModeTexts() {
 function updateLabels() {
   document.getElementById('speedVal').textContent = parseFloat(document.getElementById('speedRange').value).toFixed(1) + '×';
   const p2 = document.getElementById('param2Range').value;
-  const unit = (currentMode === '413353_sat' || currentMode === '568176_res') ? '%' : '°';
-  document.getElementById('param2Val').textContent = p2 + unit;
+  document.getElementById('param2Val').textContent = p2 + ((currentMode === '413353_rot' || currentMode === '381968_rmf') ? '°' : '%');
 }
 
 function togglePause() {
   paused = !paused;
-  const t = i18n[lang];
-  document.getElementById('pauseBtn').textContent = paused ? t.resume : t.pause;
+  document.getElementById('pauseBtn').textContent = paused ? i18n[lang].resume : i18n[lang].pause;
 }
 
 function exportScopePNG() {
@@ -494,69 +319,61 @@ function exportScopePNG() {
 function drawArrow(ctx, x1, y1, x2, y2, color, width = 3) {
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  const angle = Math.atan2(y2 - y1, x2 - x1);
-  ctx.beginPath();
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - 9 * Math.cos(angle - 0.4), y2 - 9 * Math.sin(angle - 0.4));
-  ctx.lineTo(x2 - 9 * Math.cos(angle + 0.4), y2 - 9 * Math.sin(angle + 0.4));
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 9 * Math.cos(a - 0.4), y2 - 9 * Math.sin(a - 0.4));
+  ctx.lineTo(x2 - 9 * Math.cos(a + 0.4), y2 - 9 * Math.sin(a + 0.4));
   ctx.closePath(); ctx.fill();
 }
 
-function drawCoil(ctx, x, y, w, h, activeIntensity, satColor) {
-  ctx.fillStyle = activeIntensity > 0.5 ? satColor : '#1e293b';
+function drawCoil(ctx, x, y, w, h, active, satColor) {
+  ctx.fillStyle = active > 0.5 ? satColor : '#1e293b';
   ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
   ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
-  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+  ctx.strokeStyle = '#f59e0b';
   for (let i = 1; i < 7; i++) {
     const tx = x + (w / 7) * i;
     ctx.beginPath(); ctx.moveTo(tx, y - 4); ctx.lineTo(tx, y + h + 4); ctx.stroke();
   }
 }
 
-const mainCanvas = document.getElementById('mainCanvas');
-const mCtx = mainCanvas.getContext('2d');
-const scopeCanvas = document.getElementById('scopeCanvas');
-const sCtx = scopeCanvas.getContext('2d');
+const mainCanvas = document.getElementById('mainCanvas'), mCtx = mainCanvas.getContext('2d');
+const scopeCanvas = document.getElementById('scopeCanvas'), sCtx = scopeCanvas.getContext('2d');
 
 function render() {
   const speed = parseFloat(document.getElementById('speedRange').value);
   const p2 = parseFloat(document.getElementById('param2Range').value);
   if (!paused) time += 0.04 * speed;
-
   mCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
 
   if (currentMode === '413353_sat' || currentMode === '413353_rot') drawRectifierSim(p2);
   else if (currentMode === '381968_rmf') drawRotatingFieldSim(p2);
-  else drawResonantTransformerSim(p2);
+  else if (currentMode === '568176_res') drawResonantTransformerSim(p2);
+  else drawWirelessPowerSim(p2);
 
   drawOscilloscope(p2);
   requestAnimationFrame(render);
 }
 
 function drawRectifierSim(p2) {
-  const cTxt = i18n[lang].modes[currentMode].canvas;
-  const acVal = Math.sin(time);
+  const cTxt = i18n[lang].modes[currentMode].canvas, acVal = Math.sin(time);
   const bias = currentMode === '413353_sat' ? (p2 / 100) : 1.0;
   const phaseOffset = currentMode === '413353_rot' ? (p2 * Math.PI / 180) : 0;
-
   let topPass = 0, botPass = 0;
   if (currentMode === '413353_sat') {
     topPass = acVal > 0 ? acVal * bias : acVal * (1 - bias) * 0.7;
     botPass = acVal < 0 ? -acVal * bias : -acVal * (1 - bias) * 0.7;
   } else {
-    const valveSignal = Math.sin(time + phaseOffset);
-    topPass = valveSignal > 0 ? Math.max(0, acVal) : 0;
-    botPass = valveSignal < 0 ? Math.max(0, -acVal) : 0;
+    const v = Math.sin(time + phaseOffset);
+    topPass = v > 0 ? Math.max(0, acVal) : 0;
+    botPass = v < 0 ? Math.max(0, -acVal) : 0;
   }
 
   mCtx.strokeStyle = '#475569'; mCtx.lineWidth = 4;
   mCtx.beginPath();
-  mCtx.moveTo(80, 175); mCtx.lineTo(170, 175);
-  mCtx.moveTo(170, 85); mCtx.lineTo(170, 265);
-  mCtx.moveTo(170, 85); mCtx.lineTo(470, 85);
-  mCtx.moveTo(170, 265); mCtx.lineTo(470, 265);
-  mCtx.moveTo(470, 85); mCtx.lineTo(470, 265);
-  mCtx.moveTo(470, 175); mCtx.lineTo(555, 175);
+  mCtx.moveTo(80, 175); mCtx.lineTo(170, 175); mCtx.moveTo(170, 85); mCtx.lineTo(170, 265);
+  mCtx.moveTo(170, 85); mCtx.lineTo(470, 85); mCtx.moveTo(170, 265); mCtx.lineTo(470, 265);
+  mCtx.moveTo(470, 85); mCtx.lineTo(470, 265); mCtx.moveTo(470, 175); mCtx.lineTo(555, 175);
   mCtx.stroke();
 
   mCtx.fillStyle = '#0f172a'; mCtx.strokeStyle = acVal >= 0 ? '#ef4444' : '#3b82f6'; mCtx.lineWidth = 3;
@@ -570,136 +387,90 @@ function drawRectifierSim(p2) {
 
   drawCoil(mCtx, 260, 64, 120, 42, topPass, '#a855f7');
   drawCoil(mCtx, 260, 244, 120, 42, botPass, '#a855f7');
-
   mCtx.fillStyle = '#cbd5e1'; mCtx.font = '12px sans-serif';
-  mCtx.fillText(cTxt.coreA, 320, 50);
-  mCtx.fillText(cTxt.coreB, 320, 308);
+  mCtx.fillText(cTxt.coreA, 320, 50); mCtx.fillText(cTxt.coreB, 320, 308);
 
   if (currentMode === '413353_rot') {
-    const angle = time + phaseOffset;
-    mCtx.save(); mCtx.translate(320, 175); mCtx.rotate(angle);
+    mCtx.save(); mCtx.translate(320, 175); mCtx.rotate(time + phaseOffset);
     mCtx.fillStyle = '#94a3b8'; mCtx.strokeStyle = '#f8fafc';
     mCtx.fillRect(-11, -52, 22, 104); mCtx.strokeRect(-11, -52, 22, 104);
     mCtx.restore();
   }
 
-  const acColor = acVal >= 0 ? '#ef4444' : '#3b82f6';
-  if (Math.abs(acVal) > 0.1) {
-    if (acVal > 0) drawArrow(mCtx, 95, 175, 155, 175, acColor, 4);
-    else drawArrow(mCtx, 155, 175, 95, 175, acColor, 4);
-  }
-  if (topPass > 0.1) {
-    drawArrow(mCtx, 190, 85, 245, 85, '#ef4444', 3 + topPass * 2);
-    drawArrow(mCtx, 395, 85, 455, 85, '#10b981', 3 + topPass * 2);
-  }
-  if (botPass > 0.1) {
-    drawArrow(mCtx, 190, 265, 245, 265, '#3b82f6', 3 + botPass * 2);
-    drawArrow(mCtx, 395, 265, 455, 265, '#10b981', 3 + botPass * 2);
-  }
+  const acCol = acVal >= 0 ? '#ef4444' : '#3b82f6';
+  if (Math.abs(acVal) > 0.1) acVal > 0 ? drawArrow(mCtx, 95, 175, 155, 175, acCol, 4) : drawArrow(mCtx, 155, 175, 95, 175, acCol, 4);
+  if (topPass > 0.1) { drawArrow(mCtx, 190, 85, 245, 85, '#ef4444', 3 + topPass * 2); drawArrow(mCtx, 395, 85, 455, 85, '#10b981', 3 + topPass * 2); }
+  if (botPass > 0.1) { drawArrow(mCtx, 190, 265, 245, 265, '#3b82f6', 3 + botPass * 2); drawArrow(mCtx, 395, 265, 455, 265, '#10b981', 3 + botPass * 2); }
   if (topPass + botPass > 0.1) drawArrow(mCtx, 480, 175, 540, 175, '#10b981', 4);
 }
 
 function drawRotatingFieldSim(phaseDeg) {
-  const cTxt = i18n[lang].modes['381968_rmf'].canvas;
-  const cx = 320, cy = 175, r = 120;
-  const phaseRad = (phaseDeg * Math.PI) / 180;
-  const iA = Math.sin(time);
-  const iB = Math.sin(time - phaseRad);
+  const cTxt = i18n[lang].modes['381968_rmf'].canvas, cx = 320, cy = 175, r = 120;
+  const phaseRad = (phaseDeg * Math.PI) / 180, iA = Math.sin(time), iB = Math.sin(time - phaseRad);
 
   mCtx.strokeStyle = '#334155'; mCtx.lineWidth = 14;
   mCtx.beginPath(); mCtx.arc(cx, cy, r, 0, Math.PI * 2); mCtx.stroke();
 
   mCtx.fillStyle = iA > 0 ? '#ef4444' : '#3b82f6';
-  mCtx.fillRect(cx - r - 22, cy - 24, 28, 48);
-  mCtx.fillRect(cx + r - 6, cy - 24, 28, 48);
+  mCtx.fillRect(cx - r - 22, cy - 24, 28, 48); mCtx.fillRect(cx + r - 6, cy - 24, 28, 48);
   mCtx.fillStyle = '#f8fafc'; mCtx.font = 'bold 12px sans-serif'; mCtx.textAlign = 'center';
-  mCtx.fillText(cTxt.phA, cx - r - 38, cy + 4);
-  mCtx.fillText(cTxt.phA, cx + r + 40, cy + 4);
+  mCtx.fillText(cTxt.phA, cx - r - 38, cy + 4); mCtx.fillText(cTxt.phA, cx + r + 40, cy + 4);
 
   mCtx.fillStyle = iB > 0 ? '#38bdf8' : '#6366f1';
-  mCtx.fillRect(cx - 24, cy - r - 22, 48, 28);
-  mCtx.fillRect(cx - 24, cy + r - 6, 48, 28);
+  mCtx.fillRect(cx - 24, cy - r - 22, 48, 28); mCtx.fillRect(cx - 24, cy + r - 6, 48, 28);
   mCtx.fillStyle = '#f8fafc';
-  mCtx.fillText(cTxt.phB, cx, cy - r - 28);
-  mCtx.fillText(cTxt.phB, cx, cy + r + 36);
+  mCtx.fillText(cTxt.phB, cx, cy - r - 28); mCtx.fillText(cTxt.phB, cx, cy + r + 36);
 
-  const fieldAngle = Math.atan2(iB, iA);
-  mCtx.save(); mCtx.translate(cx, cy); mCtx.rotate(fieldAngle);
+  mCtx.save(); mCtx.translate(cx, cy); mCtx.rotate(Math.atan2(iB, iA));
   mCtx.fillStyle = '#1e293b'; mCtx.strokeStyle = '#94a3b8'; mCtx.lineWidth = 2;
   mCtx.beginPath(); mCtx.arc(0, 0, 50, 0, Math.PI * 2); mCtx.fill(); mCtx.stroke();
   mCtx.fillStyle = '#ef4444'; mCtx.fillRect(0, -10, 44, 20);
   mCtx.fillStyle = '#3b82f6'; mCtx.fillRect(-44, -10, 44, 20);
   mCtx.fillStyle = '#fff'; mCtx.fillText('N', 24, 4); mCtx.fillText('S', -24, 4);
   mCtx.restore();
-
   drawArrow(mCtx, cx, cy, cx + iA * 90, cy + iB * 90, '#10b981', 4);
 }
 
 function drawResonantTransformerSim(tuningPct) {
-  const cTxt = i18n[lang].modes['568176_res'].canvas;
-  const coupling = Math.pow(tuningPct / 100, 6);
-  const beatEnv = 0.5 - 0.5 * Math.cos(time * 0.35);
-  const primAmp = 1 - beatEnv * coupling * 0.7;
-  const secAmp = beatEnv * coupling;
+  const cTxt = i18n[lang].modes['568176_res'].canvas, coupling = Math.pow(tuningPct / 100, 6);
+  const beatEnv = 0.5 - 0.5 * Math.cos(time * 0.35), primAmp = 1 - beatEnv * coupling * 0.7, secAmp = beatEnv * coupling;
 
   mCtx.strokeStyle = '#64748b'; mCtx.lineWidth = 3;
-  mCtx.beginPath();
-  mCtx.moveTo(90, 100); mCtx.lineTo(220, 100);
-  mCtx.moveTo(90, 260); mCtx.lineTo(220, 260);
-  mCtx.moveTo(90, 100); mCtx.lineTo(90, 165);
-  mCtx.moveTo(90, 195); mCtx.lineTo(90, 260);
-  mCtx.stroke();
+  mCtx.beginPath(); mCtx.moveTo(90, 100); mCtx.lineTo(220, 100); mCtx.moveTo(90, 260); mCtx.lineTo(220, 260);
+  mCtx.moveTo(90, 100); mCtx.lineTo(90, 165); mCtx.moveTo(90, 195); mCtx.lineTo(90, 260); mCtx.stroke();
 
   mCtx.strokeStyle = '#38bdf8'; mCtx.lineWidth = 4;
   mCtx.beginPath(); mCtx.moveTo(72, 165); mCtx.lineTo(108, 165); mCtx.moveTo(72, 195); mCtx.lineTo(108, 195); mCtx.stroke();
-  mCtx.fillStyle = '#cbd5e1'; mCtx.font = '12px sans-serif'; mCtx.textAlign = 'center';
-  mCtx.fillText(cTxt.c1, 90, 282);
+  mCtx.fillStyle = '#cbd5e1'; mCtx.font = '12px sans-serif'; mCtx.textAlign = 'center'; mCtx.fillText(cTxt.c1, 90, 282);
 
-  const sparkActive = Math.abs(Math.sin(time * 2)) > 0.6;
-  mCtx.fillStyle = '#94a3b8';
-  mCtx.beginPath(); mCtx.arc(155, 92, 5, 0, Math.PI * 2); mCtx.arc(155, 108, 5, 0, Math.PI * 2); mCtx.fill();
-  if (sparkActive) {
+  mCtx.fillStyle = '#94a3b8'; mCtx.beginPath(); mCtx.arc(155, 92, 5, 0, Math.PI * 2); mCtx.arc(155, 108, 5, 0, Math.PI * 2); mCtx.fill();
+  if (Math.abs(Math.sin(time * 2)) > 0.6) {
     mCtx.strokeStyle = '#fde047'; mCtx.lineWidth = 3;
     mCtx.beginPath(); mCtx.moveTo(155, 92); mCtx.lineTo(148, 100); mCtx.lineTo(162, 100); mCtx.lineTo(155, 108); mCtx.stroke();
   }
   mCtx.fillText(cTxt.gap, 155, 76);
 
   mCtx.strokeStyle = `rgba(239, 68, 68, ${0.3 + primAmp * 0.7})`; mCtx.lineWidth = 6;
-  for (let i = 0; i < 5; i++) {
-    const y = 120 + i * 30;
-    mCtx.beginPath(); mCtx.arc(220, y, 16, -Math.PI / 2, Math.PI / 2); mCtx.stroke();
-  }
+  for (let i = 0; i < 5; i++) { mCtx.beginPath(); mCtx.arc(220, 120 + i * 30, 16, -Math.PI / 2, Math.PI / 2); mCtx.stroke(); }
   mCtx.fillText(cTxt.l1, 220, 282);
 
   mCtx.strokeStyle = `rgba(168, 85, 247, ${secAmp * 0.8})`; mCtx.lineWidth = 2; mCtx.setLineDash([5, 5]);
-  for (let i = 0; i < 4; i++) {
-    mCtx.beginPath(); mCtx.moveTo(245, 130 + i * 32); mCtx.lineTo(355, 130 + i * 32); mCtx.stroke();
-  }
+  for (let i = 0; i < 4; i++) { mCtx.beginPath(); mCtx.moveTo(245, 130 + i * 32); mCtx.lineTo(355, 130 + i * 32); mCtx.stroke(); }
   mCtx.setLineDash([]);
 
   mCtx.fillStyle = '#1e293b'; mCtx.strokeStyle = '#38bdf8'; mCtx.lineWidth = 2;
   mCtx.fillRect(365, 95, 44, 175); mCtx.strokeRect(365, 95, 44, 175);
   mCtx.strokeStyle = `rgba(56, 189, 248, ${0.3 + secAmp * 0.7})`;
-  for (let y = 102; y < 268; y += 7) {
-    mCtx.beginPath(); mCtx.moveTo(363, y); mCtx.lineTo(411, y); mCtx.stroke();
-  }
+  for (let y = 102; y < 268; y += 7) { mCtx.beginPath(); mCtx.moveTo(363, y); mCtx.lineTo(411, y); mCtx.stroke(); }
   mCtx.fillStyle = '#cbd5e1'; mCtx.fillText(cTxt.l2, 387, 290);
 
-  mCtx.fillStyle = '#94a3b8';
-  mCtx.beginPath(); mCtx.ellipse(387, 82, 42, 13, 0, 0, Math.PI * 2); mCtx.fill();
+  mCtx.fillStyle = '#94a3b8'; mCtx.beginPath(); mCtx.ellipse(387, 82, 42, 13, 0, 0, Math.PI * 2); mCtx.fill();
 
   if (secAmp > 0.45) {
     mCtx.strokeStyle = '#e879f9'; mCtx.lineWidth = 2.5;
-    const bolts = Math.floor(secAmp * 4);
-    for (let b = 0; b < bolts; b++) {
-      mCtx.beginPath();
-      let bx = 428, by = 82;
-      mCtx.moveTo(bx, by);
-      for (let s = 0; s < 6; s++) {
-        bx += 22 + Math.random() * 12;
-        by += (Math.random() - 0.45) * 28;
-        mCtx.lineTo(bx, by);
-      }
+    for (let b = 0; b < Math.floor(secAmp * 4); b++) {
+      mCtx.beginPath(); let bx = 428, by = 82; mCtx.moveTo(bx, by);
+      for (let s = 0; s < 6; s++) { bx += 22 + Math.random() * 12; by += (Math.random() - 0.45) * 28; mCtx.lineTo(bx, by); }
       mCtx.stroke();
     }
     mCtx.fillStyle = '#f0abfc'; mCtx.font = 'bold 13px sans-serif';
@@ -707,99 +478,94 @@ function drawResonantTransformerSim(tuningPct) {
   }
 }
 
+function drawWirelessPowerSim(tuningPct) {
+  const cTxt = i18n[lang].modes['645576_wpt'].canvas, res = Math.pow(tuningPct / 100, 7);
+  mCtx.fillStyle = '#1e293b'; mCtx.fillRect(40, 275, 560, 32);
+  mCtx.strokeStyle = '#10b981'; mCtx.lineWidth = 2; mCtx.beginPath(); mCtx.moveTo(40, 275); mCtx.lineTo(600, 275); mCtx.stroke();
+  mCtx.fillStyle = '#94a3b8'; mCtx.font = '12px sans-serif'; mCtx.textAlign = 'center'; mCtx.fillText(cTxt.earth, 320, 295);
+
+  mCtx.strokeStyle = '#94a3b8'; mCtx.lineWidth = 3;
+  mCtx.beginPath(); mCtx.moveTo(110, 275); mCtx.lineTo(130, 110); mCtx.lineTo(150, 275); mCtx.stroke();
+  mCtx.fillStyle = '#ef4444'; mCtx.beginPath(); mCtx.arc(130, 95, 22, 0, Math.PI * 2); mCtx.fill();
+  mCtx.fillStyle = '#f8fafc'; mCtx.fillText(cTxt.tx, 130, 62);
+
+  mCtx.strokeStyle = '#a855f7'; mCtx.lineWidth = 3; mCtx.beginPath();
+  for (let x = 155; x <= 485; x += 4) {
+    const y = 140 + Math.sin(((x - 155) / 330) * Math.PI * 3) * Math.cos(time * 2) * 35;
+    x === 155 ? mCtx.moveTo(x, y) : mCtx.lineTo(x, y);
+  }
+  mCtx.stroke();
+
+  mCtx.strokeStyle = '#10b981'; mCtx.lineWidth = 2.5; mCtx.beginPath();
+  for (let x = 155; x <= 485; x += 4) {
+    const y = 275 - Math.sin(((x - 155) / 330) * Math.PI * 3) * Math.cos(time * 2) * 14 * res;
+    x === 155 ? mCtx.moveTo(x, y) : mCtx.lineTo(x, y);
+  }
+  mCtx.stroke();
+
+  mCtx.strokeStyle = '#94a3b8'; mCtx.lineWidth = 3;
+  mCtx.beginPath(); mCtx.moveTo(490, 275); mCtx.lineTo(510, 110); mCtx.lineTo(530, 275); mCtx.stroke();
+  mCtx.fillStyle = res > 0.6 ? '#38bdf8' : '#334155'; mCtx.beginPath(); mCtx.arc(510, 95, 22, 0, Math.PI * 2); mCtx.fill();
+  mCtx.fillStyle = '#f8fafc'; mCtx.fillText(cTxt.rx, 510, 62);
+
+  mCtx.fillStyle = `rgba(250, 204, 21, ${0.15 + res * 0.85})`; mCtx.strokeStyle = '#fde047'; mCtx.lineWidth = 2;
+  mCtx.beginPath(); mCtx.arc(575, 195, 18, 0, Math.PI * 2); mCtx.fill(); mCtx.stroke();
+  mCtx.beginPath(); mCtx.moveTo(525, 195); mCtx.lineTo(557, 195); mCtx.stroke();
+  mCtx.fillStyle = '#f8fafc'; mCtx.fillText(`${cTxt.load}: ${Math.round(res * 100)}%`, 575, 230);
+}
+
 function drawOscilloscope(p2) {
-  const sTxt = i18n[lang].modes[currentMode].scope;
-  const w = scopeCanvas.width, h = scopeCanvas.height;
+  const sTxt = i18n[lang].modes[currentMode].scope, w = scopeCanvas.width, h = scopeCanvas.height;
   sCtx.fillStyle = '#060a14'; sCtx.fillRect(0, 0, w, h);
+  sCtx.strokeStyle = '#1e293b'; sCtx.lineWidth = 1; sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2); sCtx.stroke();
 
-  sCtx.strokeStyle = '#1e293b'; sCtx.lineWidth = 1;
-  sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2); sCtx.stroke();
-
-  const bias = p2 / 100;
-  const phaseRad = (p2 * Math.PI) / 180;
-  const coupling = Math.pow(p2 / 100, 6);
-
+  const bias = p2 / 100, phaseRad = (p2 * Math.PI) / 180, coupling = Math.pow(p2 / 100, 6);
   for (let pass = 0; pass < 2; pass++) {
     sCtx.beginPath(); sCtx.lineWidth = 2.2;
-    if (currentMode === '413353_sat' || currentMode === '413353_rot') {
-      sCtx.strokeStyle = pass === 0 ? 'rgba(239, 68, 68, 0.45)' : '#10b981';
-    } else if (currentMode === '381968_rmf') {
-      sCtx.strokeStyle = pass === 0 ? '#ef4444' : '#38bdf8';
-    } else {
-      sCtx.strokeStyle = pass === 0 ? 'rgba(239, 68, 68, 0.55)' : '#38bdf8';
-    }
-
+    sCtx.strokeStyle = pass === 0 ? 'rgba(239, 68, 68, 0.5)' : (currentMode === '381968_rmf' ? '#38bdf8' : '#10b981');
     for (let x = 0; x < w; x++) {
-      const t = time - (w - x) * 0.03;
-      const ac = Math.sin(t);
+      const t = time - (w - x) * 0.03, ac = Math.sin(t);
       let yVal = 0;
-
-      if (currentMode === '413353_sat') {
-        yVal = pass === 0 ? ac : Math.abs(ac) * bias - (1 - bias) * Math.abs(ac) * 0.5;
-      } else if (currentMode === '413353_rot') {
+      if (currentMode === '413353_sat') yVal = pass === 0 ? ac : Math.abs(ac) * bias - (1 - bias) * Math.abs(ac) * 0.5;
+      else if (currentMode === '413353_rot') {
         if (pass === 0) yVal = ac;
-        else {
-          const valve = Math.sin(t + phaseRad);
-          yVal = (valve > 0 && ac > 0) ? ac : (valve < 0 && ac < 0) ? -ac : 0;
-        }
-      } else if (currentMode === '381968_rmf') {
-        yVal = pass === 0 ? Math.sin(t) : Math.sin(t - phaseRad);
-      } else {
-        const beat = 0.5 - 0.5 * Math.cos(t * 0.35);
-        const carrier = Math.sin(t * 3.5);
-        yVal = pass === 0 ? carrier * (1 - beat * coupling * 0.7) * 0.7 : carrier * beat * coupling * 0.95;
-      }
-
+        else { const v = Math.sin(t + phaseRad); yVal = (v > 0 && ac > 0) ? ac : (v < 0 && ac < 0) ? -ac : 0; }
+      } else if (currentMode === '381968_rmf') yVal = pass === 0 ? Math.sin(t) : Math.sin(t - phaseRad);
+      else if (currentMode === '568176_res') {
+        const beat = 0.5 - 0.5 * Math.cos(t * 0.35), car = Math.sin(t * 3.5);
+        yVal = pass === 0 ? car * (1 - beat * coupling * 0.7) * 0.7 : car * beat * coupling * 0.95;
+      } else { const wv = Math.sin(t * 2); yVal = pass === 0 ? wv * 0.85 : wv * 0.85 * coupling; }
       const py = (h / 2) - yVal * (h * 0.38);
-      if (x === 0) sCtx.moveTo(x, py); else sCtx.lineTo(x, py);
+      x === 0 ? sCtx.moveTo(x, py) : sCtx.lineTo(x, py);
     }
     sCtx.stroke();
   }
-
   sCtx.font = '11px sans-serif';
   sCtx.fillStyle = '#ef4444'; sCtx.fillText(sTxt.l1, 10, 18);
-  sCtx.fillStyle = (currentMode === '413353_sat' || currentMode === '413353_rot') ? '#10b981' : '#38bdf8';
-  sCtx.fillText(sTxt.l2, 110, 18);
+  sCtx.fillStyle = '#10b981'; sCtx.fillText(sTxt.l2, 130, 18);
 }
 
 function renderQuiz() {
-  const t = i18n[lang];
-  const cont = document.getElementById('quizContainer');
-  cont.innerHTML = '';
-  answeredSet.clear();
-  score = 0;
+  const t = i18n[lang], cont = document.getElementById('quizContainer');
+  cont.innerHTML = ''; answeredSet.clear(); score = 0;
   document.getElementById('quizScore').textContent = `${t.scorePrefix}: 0 / ${t.quiz.length}`;
-
   t.quiz.forEach((item, qIdx) => {
-    const card = document.createElement('div');
-    card.className = 'q-card';
+    const card = document.createElement('div'); card.className = 'q-card';
     card.innerHTML = `<div class="q-title">${item.q}</div>`;
-    const fb = document.createElement('div');
-    fb.className = 'q-feedback';
-
+    const fb = document.createElement('div'); fb.className = 'q-feedback';
     item.opts.forEach((optText, oIdx) => {
-      const btn = document.createElement('button');
-      btn.className = 'q-opt';
-      btn.textContent = optText;
+      const btn = document.createElement('button'); btn.className = 'q-opt'; btn.textContent = optText;
       btn.onclick = () => {
         if (answeredSet.has(qIdx)) return;
         answeredSet.add(qIdx);
-        if (oIdx === item.ans) {
-          btn.classList.add('correct');
-          score++;
-          fb.style.color = '#10b981';
-        } else {
-          btn.classList.add('wrong');
-          card.querySelectorAll('.q-opt')[item.ans].classList.add('correct');
-          fb.style.color = '#fca5a5';
-        }
+        if (oIdx === item.ans) { btn.classList.add('correct'); score++; fb.style.color = '#10b981'; }
+        else { btn.classList.add('wrong'); card.querySelectorAll('.q-opt')[item.ans].classList.add('correct'); fb.style.color = '#fca5a5'; }
         fb.textContent = item.exp;
         document.getElementById('quizScore').textContent = `${t.scorePrefix}: ${score} / ${t.quiz.length}`;
       };
       card.appendChild(btn);
     });
-    card.appendChild(fb);
-    cont.appendChild(card);
+    card.appendChild(fb); cont.appendChild(card);
   });
 }
 
