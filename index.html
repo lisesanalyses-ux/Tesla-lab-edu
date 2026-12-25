@@ -35,8 +35,7 @@
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
   .theory-box { background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; }
   .theory-box strong { color: var(--accent); }
-  .patent-link { display: inline-block; margin-top: 8px; color: var(--dc-out); font-weight: 700; text-decoration: none; }
-  .patent-link:hover { text-decoration: underline; }
+  .patent-ref { display: inline-block; margin-top: 8px; color: var(--dc-out); font-weight: 700; font-size: 0.8rem; }
   .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   .q-card { background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
   .q-title { font-weight: 700; font-size: 0.84rem; }
@@ -46,7 +45,6 @@
   .q-opt.wrong { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
   .q-feedback { font-size: 0.76rem; color: var(--muted); min-height: 18px; }
   footer { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); }
-  footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -99,7 +97,7 @@
 
 <footer>
   <div id="footerAuthor"><strong>Tesla Interactive Patent Lab</strong> • Created for STEM Education by <strong>Lises Analyses</strong></div>
-  <div><a href="https://github.com" target="_blank" rel="noopener">GitHub Repository</a> • <span id="footerLicense">MIT License</span></div>
+  <div><span id="footerLicense">Open Educational Resource (MIT License)</span></div>
 </footer>
 
 <script>
@@ -113,7 +111,7 @@ const i18n = {
     pause: "⏸ Pause", resume: "▶ Resume", speed: "Simulation Speed (Slow-Mo)",
     scopeTitle: "Live Waveform Oscilloscope", exportBtn: "📷 Save PNG",
     theoryHeader: "Physical Principle & Lab Task", quizHeader: "Knowledge Check (Student Quiz)",
-    scorePrefix: "Score", patentLinkText: "📄 View Original Patent on Google Patents →",
+    scorePrefix: "Score",
     footerAuthor: "<strong>Tesla Interactive Patent Lab</strong> • Created for STEM Education by <strong>Lises Analyses</strong>",
     footerLicense: "Open Educational Resource (MIT License)",
     tabs: [
@@ -125,47 +123,47 @@ const i18n = {
     ],
     modes: {
       '413353_sat': {
-        url: "https://google.com",
+        ref: "Archive Reference: U.S. Patent No. 413,353 (Granted October 22, 1889)",
         simTitle: "U.S. Patent 413,353 – AC to DC Rectification (Magnetic Saturation)",
         paramLabel: "DC Pre-Magnetization (Bias)",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Output DC</span><span><i class="dot" style="background:var(--mag)"></i>Saturated Core</span>`,
-        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 2:</strong> AC splits into two branches with iron-core coils pre-magnetized by DC. Positive half-waves saturate Core A (low reactance, passes current) while opposing Core B (blocks current).<br><strong>Task:</strong> Lower DC Bias to 0% and save the PNG graph.`,
+        theory: `<strong>Method of Obtaining Direct from Alternating Currents (Fig. 2):</strong> AC splits into two branches with iron-core coils pre-magnetized by DC. Positive half-waves saturate Core A (low reactance, passes current) while opposing Core B (blocks current).<br><strong>Task:</strong> Lower DC Bias to 0% and save the PNG graph.`,
         canvas: { coreA: "Core A (+DC Bias)", coreB: "Core B (−DC Bias)" },
         scope: { l1: "--- Input AC", l2: "— Output DC" }
       },
       '413353_rot': {
-        url: "https://google.com",
+        ref: "Archive Reference: U.S. Patent No. 413,353 (Granted October 22, 1889)",
         simTitle: "U.S. Patent 413,353 – Synchronous Magnetic Valve (Fig. 4)",
         paramLabel: "Rotor Phase Angle",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Upper (+DC)</span><span><i class="dot" style="background:var(--ac-neg)"></i>Lower (−DC)</span><span><i class="dot" style="background:var(--mag)"></i>Closed Magnetic Path</span>`,
-        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 4:</strong> A rotating iron armature synchronously alters coil reluctance without brush arcing. High inductance blocks one half-wave while open air-gap passes the other.<br><strong>Task:</strong> Shift Rotor Angle to 90° and observe waveform distortion.`,
+        theory: `<strong>Synchronous Inductance Rectifier (Fig. 4):</strong> A rotating iron armature synchronously alters coil reluctance without brush arcing. High inductance blocks one half-wave while open air-gap passes the other.<br><strong>Task:</strong> Shift Rotor Angle to 90° and observe waveform distortion.`,
         canvas: { coreA: "Coil A (Valve)", coreB: "Coil B (Valve)" },
         scope: { l1: "--- Input AC", l2: "— Output DC" }
       },
       '381968_rmf': {
-        url: "https://google.com",
+        ref: "Archive Reference: U.S. Patent No. 381,968 (Granted May 1, 1888)",
         simTitle: "U.S. Patent 381,968 – Rotating Magnetic Field (2-Phase)",
         paramLabel: "Phase B Shift Angle",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Phase A</span><span><i class="dot" style="background:var(--accent)"></i>Phase B</span><span><i class="dot" style="background:var(--dc-out)"></i>Resultant Vector</span>`,
-        theory: `<strong>U.S. Patent 381,968 (1888):</strong> Two perpendicular stator coil pairs driven <strong>90°</strong> out of phase create a smooth rotating magnetic field that spins the rotor without brushes.<br><strong>Task:</strong> Set shift to 0°—the rotating field collapses into oscillation.`,
+        theory: `<strong>Electro-Magnetic Motor (2-Phase Stator):</strong> Two perpendicular stator coil pairs driven <strong>90°</strong> out of phase create a smooth rotating magnetic field that spins the rotor without brushes.<br><strong>Task:</strong> Set shift to 0°—the rotating field collapses into oscillation.`,
         canvas: { phA: "Phase A", phB: "Phase B" },
         scope: { l1: "— Phase A", l2: "— Phase B" }
       },
       '568176_res': {
-        url: "https://google.com",
+        ref: "Archive Reference: U.S. Patent No. 568,176 (Granted September 22, 1896)",
         simTitle: "U.S. Patent 568,176 – Resonant Transformer (Tesla Coil)",
         paramLabel: "LC Resonance Tuning",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Primary LC</span><span><i class="dot" style="background:var(--accent)"></i>Secondary Coil</span><span><i class="dot" style="background:var(--mag)"></i>HV Discharge</span>`,
-        theory: `<strong>U.S. Patent 568,176 (1896):</strong> Loosely coupled air-core LC circuits tuned to the <strong>same resonant frequency (100%)</strong> transfer energy in beats from primary to secondary, stepping up voltage dramatically.<br><strong>Task:</strong> Detune LC Resonance to 76% and watch output collapse.`,
+        theory: `<strong>Apparatus for Producing Electric Currents of High Frequency:</strong> Loosely coupled air-core LC circuits tuned to the <strong>same resonant frequency (100%)</strong> transfer energy in beats from primary to secondary, stepping up voltage dramatically.<br><strong>Task:</strong> Detune LC Resonance to 76% and watch output collapse.`,
         canvas: { c1: "Primary C₁", gap: "Spark Gap", l1: "Primary L₁", l2: "Secondary L₂", out: "Output" },
         scope: { l1: "— Primary L₁", l2: "— Secondary L₂" }
       },
       '645576_wpt': {
-        url: "https://google.com",
-        simTitle: "U.S. Patent 645,576 – Wireless Transmission of Electrical Energy (1900)",
+        ref: "Archive Reference: U.S. Patent No. 645,576 (Granted March 20, 1900)",
+        simTitle: "U.S. Patent 645,576 – Wireless Transmission of Electrical Energy",
         paramLabel: "Receiver Resonance Tuning",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Transmitter Tower</span><span><i class="dot" style="background:var(--mag)"></i>Resonant Wave / Ground Return</span><span><i class="dot" style="background:var(--dc-out)"></i>Tuned Receiver Load</span>`,
-        theory: `<strong>U.S. Patent 645,576 (1900):</strong> Exciting resonant oscillations between an elevated capacitive terminal and Earth allows a distant <strong>synchronously tuned receiver</strong> to absorb power wirelessly.<br><strong>Task:</strong> Tune receiver from 60% to 100% to light the load fully.`,
+        theory: `<strong>System of Transmission of Electrical Energy:</strong> Exciting resonant oscillations between an elevated capacitive terminal and Earth allows a distant <strong>synchronously tuned receiver</strong> to absorb power wirelessly.<br><strong>Task:</strong> Tune receiver from 60% to 100% to light the load fully.`,
         canvas: { tx: "Transmitter", rx: "Tuned Receiver", earth: "Earth / Ground Return", load: "Load" },
         scope: { l1: "— Transmitter Wave", l2: "— Received Power" }
       }
@@ -183,7 +181,7 @@ const i18n = {
     pause: "⏸ Pauza", resume: "▶ Pokračovat", speed: "Rychlost simulace (Slow-Mo)",
     scopeTitle: "Živý osciloskop průběhů", exportBtn: "📷 Uložit graf (PNG)",
     theoryHeader: "Fyzikální princip & Laboratorní úkol", quizHeader: "Ověření znalostí (Studentský kvíz)",
-    scorePrefix: "Skóre", patentLinkText: "📄 Zobrazit originální patent na Google Patents →",
+    scorePrefix: "Skóre",
     footerAuthor: "<strong>Tesla Interactive Patent Lab</strong> • Vytvořeno pro výuku fyziky a STEM: <strong>Lises Analyses</strong>",
     footerLicense: "Otevřený vzdělávací zdroj (Licence MIT)",
     tabs: [
@@ -195,47 +193,47 @@ const i18n = {
     ],
     modes: {
       '413353_sat': {
-        url: "https://google.com",
+        ref: "Archivní citace: U.S. Patent č. 413,353 (udělen 22. října 1889)",
         simTitle: "U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)",
         paramLabel: "DC Předmagnetování (Bias)",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>+AC</span><span><i class="dot" style="background:var(--ac-neg)"></i>−AC</span><span><i class="dot" style="background:var(--dc-out)"></i>Výstup DC</span><span><i class="dot" style="background:var(--mag)"></i>Nasycené jádro</span>`,
-        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 2:</strong> Střídavý proud se dělí do dvou větví s jádry předmagnetovanými DC proudem. Kladná půlvlna přesytí jádro A (projde), zatímco v jádře B působí proti DC poli (zablokuje).<br><strong>Úkol:</strong> Sniž DC Bias na 0 % a ulož PNG graf.`,
+        theory: `<strong>Způsob získávání stejnosměrného proudu ze střídavého (Fig. 2):</strong> Střídavý proud se dělí do dvou větví s jádry předmagnetovanými DC proudem. Kladná půlvlna přesytí jádro A (projde), zatímco v jádře B působí proti DC poli (zablokuje).<br><strong>Úkol:</strong> Sniž DC Bias na 0 % a ulož PNG graf.`,
         canvas: { coreA: "Jádro A (+DC Bias)", coreB: "Jádro B (−DC Bias)" },
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
       },
       '413353_rot': {
-        url: "https://google.com",
+        ref: "Archivní citace: U.S. Patent č. 413,353 (udělen 22. října 1889)",
         simTitle: "U.S. Patent 413,353 – Synchronní magnetický ventil (Fig. 4)",
         paramLabel: "Fázový úhel rotoru",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Horní (+DC)</span><span><i class="dot" style="background:var(--ac-neg)"></i>Dolní (−DC)</span><span><i class="dot" style="background:var(--mag)"></i>Uzavřený mag. obvod</span>`,
-        theory: `<strong>U.S. Patent 413,353 (1889) – Fig. 4:</strong> Rotující železná kotva synchronně mění magnetický odpor cívek bez jiskření na kartáčích. Vysoká indukčnost půlvlnu zablokuje, vzduchová mezera ji propustí.<br><strong>Úkol:</strong> Nastav úhel rotoru na 90° a sleduj zkreslení.`,
+        theory: `<strong>Synchronní indukční usměrňovač (Fig. 4):</strong> Rotující železná kotva synchronně mění magnetický odpor cívek bez jiskření na kartáčích. Vysoká indukčnost půlvlnu zablokuje, vzduchová mezera ji propustí.<br><strong>Úkol:</strong> Nastav úhel rotoru na 90° a sleduj zkreslení.`,
         canvas: { coreA: "Cívka A (Ventil)", coreB: "Cívka B (Ventil)" },
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
       },
       '381968_rmf': {
-        url: "https://google.com",
+        ref: "Archivní citace: U.S. Patent č. 381,968 (udělen 1. května 1888)",
         simTitle: "U.S. Patent 381,968 – Princip točivého magnetického pole",
         paramLabel: "Fázový posun Fáze B",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Fáze A</span><span><i class="dot" style="background:var(--accent)"></i>Fáze B</span><span><i class="dot" style="background:var(--dc-out)"></i>Výsledný vektor</span>`,
-        theory: `<strong>U.S. Patent 381,968 (1888):</strong> Dva kolmé páry cívek napájené proudy s posunem <strong>90°</strong> vytvářejí plynule se otáčející magnetické pole, které roztáčí rotor bez kartáčů.<br><strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí.`,
+        theory: `<strong>Elektromagnetický motor (dvoufázový stator):</strong> Dva kolmé páry cívek napájené proudy s posunem <strong>90°</strong> vytvářejí plynule se otáčející magnetické pole, které roztáčí rotor bez kartáčů.<br><strong>Úkol:</strong> Nastav posun na 0° – točivé pole zmizí.`,
         canvas: { phA: "Fáze A", phB: "Fáze B" },
         scope: { l1: "— Fáze A", l2: "— Fáze B" }
       },
       '568176_res': {
-        url: "https://google.com",
+        ref: "Archivní citace: U.S. Patent č. 568,176 (udělen 22. září 1896)",
         simTitle: "U.S. Patent 568,176 – Rezonanční transformátor (Tesla Coil)",
         paramLabel: "Naladění LC rezonance",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Primární LC</span><span><i class="dot" style="background:var(--accent)"></i>Sekundární cívka</span><span><i class="dot" style="background:var(--mag)"></i>VN výboj</span>`,
-        theory: `<strong>U.S. Patent 568,176 (1896):</strong> Dva vzduchové LC obvody naladěné na <strong>shodnou rezonanční frekvenci (100 %)</strong> přenášejí energii v rázech z primáru do sekundáru.<br><strong>Úkol:</strong> Rozlaď LC rezonanci na 76 % a sleduj pokles napětí.`,
+        theory: `<strong>Zařízení pro výrobu vysokofrekvenčních proudů:</strong> Dva vzduchové LC obvody naladěné na <strong>shodnou rezonanční frekvenci (100 %)</strong> přenášejí energii v rázech z primáru do sekundáru.<br><strong>Úkol:</strong> Rozlaď LC rezonanci na 76 % a sleduj pokles napětí.`,
         canvas: { c1: "Primární C₁", gap: "Jiskřiště", l1: "Primár L₁", l2: "Sekundár L₂", out: "Výstup" },
         scope: { l1: "— Primár L₁", l2: "— Sekundár L₂" }
       },
       '645576_wpt': {
-        url: "https://google.com",
-        simTitle: "U.S. Patent 645,576 – Bezdrátový přenos energie (1900)",
+        ref: "Archivní citace: U.S. Patent č. 645,576 (udělen 20. března 1900)",
+        simTitle: "U.S. Patent 645,576 – Bezdrátový přenos energie",
         paramLabel: "Naladění přijímače",
         legend: `<span><i class="dot" style="background:var(--ac-pos)"></i>Vysílací věž</span><span><i class="dot" style="background:var(--mag)"></i>Rezonanční vlna / Zemní okruh</span><span><i class="dot" style="background:var(--dc-out)"></i>Naladěný přijímač</span>`,
-        theory: `<strong>U.S. Patent 645,576 (1900):</strong> Buzením rezonančních oscilací mezi kapacitním terminálem a zemí může vzdálený <strong>synchronně naladěný přijímač</strong> bezdrátově odebírat energii.<br><strong>Úkol:</strong> Přelaď přijímač z 60 % na 100 % a rozsviť zátěž naplno.`,
+        theory: `<strong>Systém přenosu elektrické energie bez vodičů:</strong> Buzením rezonančních oscilací mezi kapacitním terminálem a zemí může vzdálený <strong>synchronně naladěný přijímač</strong> bezdrátově odebírat energii.<br><strong>Úkol:</strong> Přelaď přijímač z 60 % na 100 % a rozsviť zátěž naplno.`,
         canvas: { tx: "Vysílač", rx: "Naladěný přijímač", earth: "Zemní zpětné vedení", load: "Zátěž" },
         scope: { l1: "— Vysílaná vlna", l2: "— Přijatý výkon" }
       }
@@ -295,7 +293,7 @@ function applyModeTexts() {
   document.getElementById('simTitle').textContent = m.simTitle;
   document.getElementById('param2Text').textContent = m.paramLabel;
   document.getElementById('legendBox').innerHTML = m.legend;
-  document.getElementById('theoryText').innerHTML = `${m.theory}<br><a class="patent-link" href="${m.url}" target="_blank" rel="noopener">${t.patentLinkText}</a>`;
+  document.getElementById('theoryText').innerHTML = `${m.theory}<br><span class="patent-ref">${m.ref}</span>`;
   updateLabels();
 }
 
