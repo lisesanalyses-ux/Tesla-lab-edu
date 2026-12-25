@@ -398,15 +398,17 @@ function drawRectifierSim(p2) {
 
   const acCol = acVal >= 0 ? '#ef4444' : '#3b82f6';
   if (Math.abs(acVal) > 0.1) acVal > 0 ? drawArrow(mCtx, 95, 175, 155, 175, acCol, 4) : drawArrow(mCtx, 155, 175, 95, 175, acCol, 4);
-  if (Math.abs(topPass) > 0.1) {
+  if (Math.abs(topPass) > 0.08) {
     topPass > 0 ? drawArrow(mCtx, 190, 85, 245, 85, '#ef4444', 3 + Math.abs(topPass) * 2) : drawArrow(mCtx, 245, 85, 190, 85, '#3b82f6', 3 + Math.abs(topPass) * 2);
     topPass > 0 ? drawArrow(mCtx, 395, 85, 455, 85, '#10b981', 3 + Math.abs(topPass) * 2) : drawArrow(mCtx, 455, 85, 395, 85, '#3b82f6', 3 + Math.abs(topPass) * 2);
   }
-  if (Math.abs(botPass) > 0.1) {
+  if (Math.abs(botPass) > 0.08) {
     botPass > 0 ? drawArrow(mCtx, 190, 265, 245, 265, '#3b82f6', 3 + Math.abs(botPass) * 2) : drawArrow(mCtx, 245, 265, 190, 265, '#ef4444', 3 + Math.abs(botPass) * 2);
     botPass > 0 ? drawArrow(mCtx, 395, 265, 455, 265, '#10b981', 3 + Math.abs(botPass) * 2) : drawArrow(mCtx, 455, 265, 395, 265, '#ef4444', 3 + Math.abs(botPass) * 2);
   }
-  if (topPass + botPass > 0.1) drawArrow(mCtx, 480, 175, 540, 175, '#10b981', 4);
+  const netOut = topPass + botPass;
+  if (netOut > 0.08) drawArrow(mCtx, 480, 175, 540, 175, '#10b981', 4);
+  else if (netOut < -0.08) drawArrow(mCtx, 540, 175, 480, 175, '#3b82f6', 4);
 }
 
 function drawRotatingFieldSim(phaseDeg) {
@@ -485,6 +487,8 @@ function drawResonantTransformerSim(tuningPct) {
 
 function drawWirelessPowerSim(tuningPct) {
   const cTxt = i18n[lang].modes['645576_wpt'].canvas, res = Math.pow(tuningPct / 100, 7);
+  const rxOsc = Math.abs(Math.cos(time * 2)) * res;
+
   mCtx.fillStyle = '#1e293b'; mCtx.fillRect(40, 275, 560, 32);
   mCtx.strokeStyle = '#10b981'; mCtx.lineWidth = 2; mCtx.beginPath(); mCtx.moveTo(40, 275); mCtx.lineTo(600, 275); mCtx.stroke();
   mCtx.fillStyle = '#94a3b8'; mCtx.font = '12px sans-serif'; mCtx.textAlign = 'center'; mCtx.fillText(cTxt.earth, 320, 295);
@@ -496,7 +500,7 @@ function drawWirelessPowerSim(tuningPct) {
 
   mCtx.strokeStyle = '#a855f7'; mCtx.lineWidth = 3; mCtx.beginPath();
   for (let x = 155; x <= 485; x += 4) {
-    const y = 140 + Math.sin(((x - 155) / 330) * Math.PI * 3) * Math.cos(time * 2) * 35;
+    const y = 140 + Math.sin(((x - 155) / 330) * Math.PI * 3) * Math.sin(time * 2) * 35;
     x === 155 ? mCtx.moveTo(x, y) : mCtx.lineTo(x, y);
   }
   mCtx.stroke();
@@ -510,10 +514,11 @@ function drawWirelessPowerSim(tuningPct) {
 
   mCtx.strokeStyle = '#94a3b8'; mCtx.lineWidth = 3;
   mCtx.beginPath(); mCtx.moveTo(490, 275); mCtx.lineTo(510, 110); mCtx.lineTo(530, 275); mCtx.stroke();
-  mCtx.fillStyle = res > 0.6 ? '#38bdf8' : '#334155'; mCtx.beginPath(); mCtx.arc(510, 95, 22, 0, Math.PI * 2); mCtx.fill();
+  mCtx.fillStyle = res > 0.5 ? `rgba(56, 189, 248, ${0.4 + rxOsc * 0.6})` : '#334155';
+  mCtx.beginPath(); mCtx.arc(510, 95, 22, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#f8fafc'; mCtx.fillText(cTxt.rx, 510, 62);
 
-  mCtx.fillStyle = `rgba(250, 204, 21, ${0.15 + res * 0.85})`; mCtx.strokeStyle = '#fde047'; mCtx.lineWidth = 2;
+  mCtx.fillStyle = `rgba(250, 204, 21, ${0.12 + rxOsc * 0.88})`; mCtx.strokeStyle = '#fde047'; mCtx.lineWidth = 2;
   mCtx.beginPath(); mCtx.arc(575, 195, 18, 0, Math.PI * 2); mCtx.fill(); mCtx.stroke();
   mCtx.beginPath(); mCtx.moveTo(525, 195); mCtx.lineTo(557, 195); mCtx.stroke();
   mCtx.fillStyle = '#f8fafc'; mCtx.fillText(`${cTxt.load}: ${Math.round(res * 100)}%`, 575, 230);
@@ -540,7 +545,6 @@ function drawOscilloscope(p2) {
       const t = time - (w - x) * 0.03, ac = Math.sin(t);
       let yVal = 0;
       if (currentMode === '413353_sat') {
-        // Physically accurate: 100% bias = full rectified DC; 0% bias = attenuated symmetric AC
         yVal = pass === 0 ? ac : Math.abs(ac) * bias + ac * (1 - bias) * 0.4;
       } else if (currentMode === '413353_rot') {
         if (pass === 0) yVal = ac;
@@ -551,7 +555,6 @@ function drawOscilloscope(p2) {
         const beat = 0.5 - 0.5 * Math.cos(t * 0.35), car = Math.sin(t * 3.5);
         yVal = pass === 0 ? car * (1 - beat * coupling * 0.7) * 0.7 : car * beat * coupling * 0.95;
       } else {
-        // 90-degree phase shift at resonance for wireless receiver
         yVal = pass === 0 ? Math.sin(t * 2) * 0.85 : Math.cos(t * 2) * 0.85 * coupling;
       }
       const py = (h / 2) - yVal * (h * 0.38);
