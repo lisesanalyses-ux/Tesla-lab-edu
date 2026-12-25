@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Nikola Tesla – Interactive Patent Lab</title>
+<title>Nikola Tesla – Interactive Patent Lab (EN / CZ)</title>
 <style>
   :root {
     --bg: #0b1120; --panel: #162032; --border: #2a3a54;
@@ -17,18 +17,17 @@
   }
   header {
     background: var(--panel); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
   }
   header h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
   header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
 
-  .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .lang-switch {
-    display: flex; background: #0b1120; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    display: flex; background: #0b1120; border: 2px solid var(--dc-out); border-radius: 10px; overflow: hidden;
   }
   .lang-btn {
-    background: transparent; color: var(--muted); border: none; padding: 6px 10px;
-    font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    background: transparent; color: var(--text); border: none; padding: 8px 14px;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer;
   }
   .lang-btn.active { background: var(--dc-out); color: #022c22; }
 
@@ -80,6 +79,10 @@
     font-size: 0.84rem; line-height: 1.5;
   }
   .theory-box strong { color: var(--accent); }
+  .patent-link {
+    display: inline-block; margin-top: 8px; color: var(--dc-out); font-weight: 700; text-decoration: none;
+  }
+  .patent-link:hover { text-decoration: underline; }
 
   .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
   .q-card {
@@ -104,11 +107,9 @@
     <h1 id="uiTitle">Nikola Tesla – Interactive Patent Lab</h1>
     <p id="uiSubtitle">Interactive physics simulations of Tesla's 1888–1896 patents, waveform export & quiz</p>
   </div>
-  <div class="header-right">
-    <div class="lang-switch">
-      <button class="lang-btn active" id="langEN" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="langCZ" onclick="setLang('cz')">CZ</button>
-    </div>
+  <div class="lang-switch" title="Switch Language / Přepnout jazyk">
+    <button class="lang-btn active" id="langEN" onclick="setLang('en')">🇬🇧 ENGLISH</button>
+    <button class="lang-btn" id="langCZ" onclick="setLang('cz')">🇨🇿 ČEŠTINA</button>
   </div>
   <div class="tabs" id="patentTabs"></div>
 </header>
@@ -180,6 +181,7 @@ const i18n = {
     theoryHeader: "Physical Principle & Lab Task",
     quizHeader: "Knowledge Check (Interactive Student Quiz)",
     scorePrefix: "Score",
+    patentLinkText: "📄 View Original Patent on Google Patents →",
     tabs: [
       { id: '413353_sat', label: "1. Magnetic Saturation AC→DC (413,353)" },
       { id: '413353_rot', label: "2. Synchronous Valve (413,353)" },
@@ -188,6 +190,7 @@ const i18n = {
     ],
     modes: {
       '413353_sat': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – AC to DC Rectification (Magnetic Saturation)",
         paramLabel: "DC Pre-Magnetization (Bias)",
         legend: `
@@ -203,6 +206,7 @@ const i18n = {
         scope: { l1: "--- Input AC", l2: "— Output DC" }
       },
       '413353_rot': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – Synchronous Magnetic Valve (Fig. 4)",
         paramLabel: "Rotor Phase Angle",
         legend: `
@@ -217,6 +221,7 @@ const i18n = {
         scope: { l1: "--- Input AC", l2: "— Output DC" }
       },
       '381968_rmf': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 381,968 – Rotating Magnetic Field (2-Phase)",
         paramLabel: "Phase B Shift Angle",
         legend: `
@@ -231,6 +236,7 @@ const i18n = {
         scope: { l1: "— Phase A", l2: "— Phase B" }
       },
       '568176_res': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 568,176 – Resonant Transformer (Tesla Coil)",
         paramLabel: "LC Resonance Tuning",
         legend: `
@@ -295,6 +301,7 @@ const i18n = {
     theoryHeader: "Fyzikální princip & Laboratorní úkol",
     quizHeader: "Ověření znalostí (Interaktivní studentský kvíz)",
     scorePrefix: "Skóre",
+    patentLinkText: "📄 Zobrazit originální patent na Google Patents →",
     tabs: [
       { id: '413353_sat', label: "1. Saturace AC→DC (413,353)" },
       { id: '413353_rot', label: "2. Magnetický ventil (413,353)" },
@@ -303,6 +310,7 @@ const i18n = {
     ],
     modes: {
       '413353_sat': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – Usměrnění AC → DC (Magnetická saturace)",
         paramLabel: "DC Předmagnetování (Bias)",
         legend: `
@@ -318,6 +326,7 @@ const i18n = {
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
       },
       '413353_rot': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 413,353 – Synchronní magnetický ventil (Fig. 4)",
         paramLabel: "Fázový úhel rotoru",
         legend: `
@@ -332,6 +341,7 @@ const i18n = {
         scope: { l1: "--- Vstupní AC", l2: "— Výstupní DC" }
       },
       '381968_rmf': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 381,968 – Princip točivého magnetického pole",
         paramLabel: "Fázový posun Fáze B",
         legend: `
@@ -346,6 +356,7 @@ const i18n = {
         scope: { l1: "— Fáze A", l2: "— Fáze B" }
       },
       '568176_res': {
+        url: "https://google.com",
         simTitle: "U.S. Patent 568,176 – Rezonanční transformátor (Tesla Coil)",
         paramLabel: "Naladění LC rezonance",
         legend: `
@@ -451,11 +462,12 @@ function selectPatent(mode) {
 }
 
 function applyModeTexts() {
-  const m = i18n[lang].modes[currentMode];
+  const t = i18n[lang];
+  const m = t.modes[currentMode];
   document.getElementById('simTitle').textContent = m.simTitle;
   document.getElementById('param2Text').textContent = m.paramLabel;
   document.getElementById('legendBox').innerHTML = m.legend;
-  document.getElementById('theoryText').innerHTML = m.theory;
+  document.getElementById('theoryText').innerHTML = `${m.theory}<br><a class="patent-link" href="${m.url}" target="_blank" rel="noopener">${t.patentLinkText}</a>`;
   updateLabels();
 }
 
